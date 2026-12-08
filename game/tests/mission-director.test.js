@@ -23,7 +23,8 @@ test('opportunities arrive later in a paced cycle', () => {
   let state = createMissionDirector({ firstDropSeconds: 2, repeatEverySeconds: 5 });
   state = tickMissionDirector(state, 2).state;
   state = dismissOpportunity(state);
-  assert.equal(tickMissionDirector(state, 4).dropped, null);
+  state = tickMissionDirector(state, 4).state;
+  assert.equal(state.current, null);
   const next = tickMissionDirector(state, 1);
   assert.equal(next.dropped.id, 'market-call');
   assert.deepEqual(next.state.history, ['delivery-rumour']);
