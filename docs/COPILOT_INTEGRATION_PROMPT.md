@@ -57,3 +57,17 @@ https://github.com/dammyblack88-rgb/ONE-WORLD-REUSABLE-GAME-KIT/tree/factory-fou
 
 ## Required first response from the agent
 Do not edit immediately. First give a concise architecture report, backup plan, conflicts and integration sequence. Then implement the smallest safe milestone and test it before continuing.
+
+## Product experience direction — read before implementation
+Read `docs/PREMIUM_OPEN_WORLD_PRODUCT_BLUEPRINT.md` fully. This is the product direction and takes priority over generic web-game patterns.
+- The world, not a dashboard, is the interface. No generic tab bar or admin-style UI.
+- Build the rotating 3D globe as a signature touch/drag navigation scene, but only mark verified content packs playable.
+- Preserve both optional authored Story Mode and endless Living Sandbox with separate save slots.
+- Keep mission/opportunity delivery paced and optional.
+- Guest play must work without registration. Accounts are optional for cloud sync, online features and any eligible rewards.
+- Separate in-game currency from real money; do not promise cash payouts for routine tasks. Any creator/partner payout requires compliance, fraud prevention and explicit terms.
+- Weapons are fictional in-game equipment only, never a real-world marketplace. No operational real-weapon guidance. Add non-combat approaches and multiplayer safety.
+- Player story sharing/replay must be consent-based and sandboxed from the recipient's main save.
+- Photo/video capture, social sharing and livestreaming must respect permissions. No scraping social inboxes, collecting passwords or auto-posting/replying.
+- High visual ambition must be balanced with Intel HD 530-class performance through LOD, streaming, baked lighting, instancing and quality presets.
+- Never represent an unbuilt country, feature, or multiplayer mode as playable.
