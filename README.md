@@ -17,6 +17,10 @@ A standalone local workspace for reusable gameplay modules and scalable geograph
 4. Run `run-local.bat` to open the local dashboard at `http://localhost:4173`.
 5. For detailed commands see [LOCAL_SETUP.md](./LOCAL_SETUP.md) and [GLOBAL_BUILDER.md](./GLOBAL_BUILDER.md).
 
+## Local coding agent (no paid AI tokens)
+
+A local OpenCode + Ollama coding-agent setup is included. On Windows, run `tools\\start-local-agent.ps1` from PowerShell. It creates a separate working branch, launches the local model, runs the repository tests, and asks before committing or pushing. See [LOCAL_AGENT.md](./LOCAL_AGENT.md). The default model is `qwen2.5-coder:7b`; it uses CPU/RAM on the target PC and may be slow. No model is downloaded automatically.
+
 ## Global geography
 Countries are indexed by ISO-3. Administrative levels ADM0–ADM5 are downloaded only where available; local names may be states, provinces, regions, departments, counties, governorates or other terms. GeoNames supplies populated-place records. Detailed road/building/transport layers are separate regional OSM jobs. Do not confuse boundary polygons or city points with finished playable 3D environments.
 
