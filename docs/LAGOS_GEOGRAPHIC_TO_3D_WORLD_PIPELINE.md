@@ -148,3 +148,18 @@ The procedural compound visual adapter now consumes this appearance system for i
 Added `game/systems/lagos-osm-world.js`. It accepts an OSM-derived GeoJSON FeatureCollection and builds deterministic metric tile manifests (default 250 m) containing mapped building polygon rings and road centre-line segments. It retains OSM element IDs/tags, emits OSM attribution/licence metadata, uses explicit building levels/heights when present, attaches the deterministic building-appearance inference, and records road-width provenance (tagged width, lane-derived estimate or road-class estimate). It validates tile manifests and reports malformed building rings as warnings.
 
 Automated tests were added in `game/tests/lagos-osm-world.test.js` for deterministic output, footprint/source-ID retention, road width provenance and invalid input. The builder is currently a data-preparation layer: it does not yet create Three.js meshes for arbitrary OSM footprints, implement cross-tile road clipping/ownership, fetch OSM extracts, or connect to the original game's map loader. A real Maryland extract and side-by-side comparison are still required before claiming geographic coverage or visual fidelity.
+
+
+## Three.js OSM tile rendering foundation (2026-12-08)
+
+Implemented in `game/systems/lagos-osm-tile-visual.js`:
+- Extrudes mapped building outer footprints into lightweight Three.js meshes using inferred or mapped height.
+- Carries inner footprint rings as shape holes where supplied by the tile manifest.
+- Uses shared Lambert materials keyed by facade/roof colour; no shadows, textures, or post-processing.
+- Builds road ribbon geometry from each mapped centre-line and its width metadata.
+- Retains OSM source IDs, road names/classes, width provenance, and building appearance metadata on mesh userData.
+- Exposes explicit geometry/material disposal and options to omit roads or buildings.
+
+Validation added in `game/tests/lagos-osm-tile-visual.test.js`. GitHub Actions run for the renderer commit passed. The subsequent test commit is still running at the time of this documentation update.
+
+Known limitations remain: road segments are currently independent ribbons without junction caps, lane markings, pavements, kerbs, drains, or intersection stitching; buildings are simple extrusions without detailed facade openings, balconies, compound walls, or asset dressing; tile ownership is centroid-based and no neighbour streaming/culling or collision/navigation integration exists. The current local projection is equirectangular and intended for a small pilot area, not a city-wide metric coordinate system. MultiPolygon support currently selects its first polygon component. A production import adapter, robust clipping/seam handling, UTM/local projection policy, and real-world validation against reference imagery are still required.
