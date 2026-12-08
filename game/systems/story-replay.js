@@ -1,3 +1,4 @@
+import { createStoryState, getStoryScene, chooseStoryOption } from './story-mode.js';
 const REPLAY_VERSION = 1;
 const MAX_CHOICES = 80;
 const SAFE_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
@@ -33,4 +34,24 @@ export function replayStoryChoices(replay, choose) {
   if (typeof choose !== 'function') throw new Error('A story choice handler is required.');
   for (const choice of safe.choices) choose(choice.sceneId, choice.choiceId);
   return safe.ending;
+}
+
+export function validateStoryReplay(replay) {
+  const safe = createStoryReplay(replay);
+  let state;
+  try { state = createStoryState(safe.chapterId); }
+  catch { throw new Error('This replay belongs to an unsupported story chapter.'); }
+  for (const item of safe.choices) {
+    if (state.status !== 'active' || item.sceneId !== state.sceneId) {
+      throw new Error('Story replay choices do not follow the chapter timeline.');
+    }
+    try { state = chooseStoryOption(state, item.choiceId).state; }
+    catch { throw new Error('Story replay contains a choice that is not available.'); }
+  }
+  const found = getStoryScene(state);
+  const actualEnding = found?.scene.ending ?? null;
+  if (state.status === 'active' || actualEnding !== safe.ending) {
+    throw new Error('Story replay is incomplete or its ending does not match.');
+  }
+  return Object.freeze({ replay: safe, ending: actualEnding, finalScene: found.scene });
 }
