@@ -170,3 +170,8 @@ Known limitations remain: road segments are currently independent ribbons withou
 The OSM tile renderer now adds lightweight pavement strips to both sides of each rendered road ribbon and creates small road-surface patches where different mapped road centre-lines intersect. Junction candidates are deduplicated, and bridge/tunnel/layer metadata is used to avoid joining grade-separated crossings. Endpoint intersections are included because OSM road ways often meet at shared nodes. Pavements are deliberately separate meshes and carry source-road metadata.
 
 This is a first geometry pass, not finished road engineering: pavement strips currently use segment quads and are not yet trimmed or miter-joined at corners and junctions; junction patches are circular approximations rather than lane-aware intersection polygons; crossings, kerbs, tactile paving, drains, markings and traffic control are not implemented. The renderer still needs visual review against an actual Maryland OSM extract and performance profiling on the target desktop and Android phone.
+
+
+## Road-grade metadata preservation (2026-12-08)
+
+The OSM tile builder now carries bridge, tunnel, numeric layer, access and lane-count metadata into each road record. This is required by the renderer's grade-separation check; without it, bridge/tunnel distinctions in the source tags would be lost before junction generation. Automated builder coverage checks that these fields survive conversion. Missing tags remain unknown/default rather than being treated as surveyed facts.
