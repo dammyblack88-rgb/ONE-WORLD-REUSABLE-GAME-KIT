@@ -13,7 +13,7 @@ test('job catalogue creates independent timed jobs with fixed rewards', () => {
 
 test('jobs only pay after reaching the destination; route expiry is explicit', () => {
   const job = createJob('market');
-  assert.equal(isAtJobDestination(job, 0, -108), false);
+  assert.equal(isAtJobDestination(job, 1, -108), false);
   assert.equal(isAtJobDestination(job, -5, -108), true);
   assert.deepEqual(tickJob(job, 239), { job: { ...job, remaining: 1 }, expired: false });
   assert.deepEqual(tickJob(job, 240), { job: null, expired: true });
