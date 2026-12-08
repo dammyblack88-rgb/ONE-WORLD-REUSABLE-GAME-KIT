@@ -157,3 +157,14 @@ The following systems were added after the original inventory above. Check the l
 - `game/tests/story-replay.test.js` covers valid paths, unavailable choices and ending mismatch.
 - `game/main.js` + `game/index.html` + `game/style.css` add an in-phone import and read-through viewer for another player's replay file. It displays the authored scene text and the choices in sequence; it does not overwrite the recipient's story or Living Sandbox.
 - This is a portable narrative replay viewer only. It does not reproduce another player's real-time movement, NPC simulation, combat or full gameplay world. There is no public story hosting, discovery feed, moderation or multiplayer service yet.
+
+
+## Latest phone-session validation
+
+- Latest validated commit: `ecb29640ab1e55d8c030cdbac8903965a1ec6624`
+- GitHub Actions run 87: https://github.com/dammyblack88-rgb/ONE-WORLD-REUSABLE-GAME-KIT/actions/runs/48152407155
+- JavaScript syntax check: passed.
+- Repository tests: passed.
+- Production/offline-ready build: passed.
+- Standalone artifact: `one-world-standalone-build` (available from the Actions run; expires 2026-12-22).
+- This validates syntax, unit tests and build in GitHub CI. It does not validate the Android file picker, Samsung A06 performance, touch behavior or visual quality on a physical device.
