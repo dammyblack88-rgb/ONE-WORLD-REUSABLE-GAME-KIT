@@ -24,3 +24,14 @@ test('road widths use mapped lanes when explicit width is missing',()=>{
 test('rejects malformed input and invalid manifests',()=>{
  assert.throws(()=>buildLagosOsmTiles(null));assert.equal(validateLagosOsmTileManifest({}),false);
 });
+
+test('preserves road bridge, tunnel, layer and access tags for junction logic',()=>{
+ const source=structuredClone(collection);
+ source.features[1].properties.tags={highway:'primary',bridge:'yes',tunnel:'no',layer:'1',access:'destination',lanes:'2'};
+ const road=buildLagosOsmTiles(source).tiles.flatMap(t=>t.roads)[0];
+ assert.equal(road.bridge,'yes');
+ assert.equal(road.tunnel,'no');
+ assert.equal(road.layer,1);
+ assert.equal(road.access,'destination');
+ assert.equal(road.lanes,2);
+});
