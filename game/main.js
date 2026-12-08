@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import * as THREE from 'three';
 import { HOUSE_REQUIREMENTS, canAfford, accrueDailyBills, hasHouseMaterials, consumeHouseMaterials, nextConstructionStage } from './systems/life-sim.js';
 import { JOB_CATALOG, createJob, tickJob, isAtJobDestination } from './systems/jobs.js';
 import { createMissionDirector, tickMissionDirector, acceptOpportunity } from './systems/mission-director.js';
