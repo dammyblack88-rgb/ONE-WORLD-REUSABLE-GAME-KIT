@@ -74,7 +74,7 @@ export function createGlobeScene() {
   return {
     scene, camera, earth, focusOn,
     resize(width,height) { camera.aspect=Math.max(.1,width/Math.max(1,height)); camera.updateProjectionMatrix(); },
-    update(delta) { if(!dragging){earth.rotation.y+=velocity*delta*60;velocity*=Math.pow(.94,delta*60);} earth.rotation.x=THREE.MathUtils.lerp(earth.rotation.x,-.12,.015); },
+    update(delta) { if(!dragging){earth.rotation.y+=velocity*delta*60;velocity*=Math.pow(.94,delta*60);}  },
     attach(element) { element.addEventListener('pointerdown',pointerDown);element.addEventListener('pointermove',pointerMove);element.addEventListener('pointerup',pointerUp);element.addEventListener('pointercancel',pointerUp);return ()=>{element.removeEventListener('pointerdown',pointerDown);element.removeEventListener('pointermove',pointerMove);element.removeEventListener('pointerup',pointerUp);element.removeEventListener('pointercancel',pointerUp);}; }
   };
 }
