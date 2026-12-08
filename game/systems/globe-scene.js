@@ -50,9 +50,11 @@ export function createGlobeScene() {
   const starGeometry = new THREE.BufferGeometry(); starGeometry.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
   scene.add(new THREE.Points(starGeometry,new THREE.PointsMaterial({color:0xd7e9ff,size:.035,sizeAttenuation:true,transparent:true,opacity:.8})));
   let velocity = 0, dragging = false, lastX = 0;
-  function pointerDown(event) { dragging=true; lastX=event.clientX; }
+  function pointerDown(event) { dragging=true; lastX=event.clientX; elementPointerCapture(event); }
+  let activeElement = null;
+  function elementPointerCapture(event) { activeElement = event.currentTarget; try { activeElement.setPointerCapture(event.pointerId); } catch {} }
   function pointerMove(event) { if(!dragging)return; const dx=event.clientX-lastX; lastX=event.clientX; earth.rotation.y += dx*.008; velocity=dx*.0009; }
-  function pointerUp() { dragging=false; }
+  function pointerUp(event) { dragging=false; try { if(activeElement?.hasPointerCapture(event.pointerId))activeElement.releasePointerCapture(event.pointerId); } catch {} }
   return {
     scene, camera, earth,
     resize(width,height) { camera.aspect=Math.max(.1,width/Math.max(1,height)); camera.updateProjectionMatrix(); },
