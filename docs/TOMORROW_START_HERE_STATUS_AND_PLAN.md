@@ -179,3 +179,13 @@ The following systems were added after the original inventory above. Check the l
 - These are approximate geographic centres for navigation previews, not official administrative boundaries, surveyed coordinates, street data or satellite imagery. The globe's land texture is still a stylised illustration; it is not an accurate country-boundary map.
 - Selecting a destination does not teleport the player or claim the destination is playable. Full state/city packages, licensed boundary datasets, GIS-to-globe mapping, street navigation and world streaming remain future work.
 - Physical Android touch/performance QA remains outstanding.
+
+
+## Household power simulation foundation added (2026-12-08)
+
+- Added `game/systems/power-system.js`, an engine-independent deterministic simulation for grid availability, solar generation, generator fuel use, battery charge/discharge, outage duration and unserved household demand.
+- Includes explicit installation costs for solar, generator and battery; installation does not grant free fuel or battery charge. Generator refuelling is an explicit separate action.
+- Includes bounded inputs and a summary API for later in-world phone/property UI integration.
+- Added `game/tests/power-system.test.js` covering installation, duplicate installs, daytime solar, battery outage bridging, exhausted batteries, generator fuel consumption/refuelling and invalid inputs.
+- Important: this is a tested simulation module, not yet connected to the playable UI, save format, appliance loads, electrical wiring or the existing solar button. Do not claim a functioning in-game generator/battery system until those integrations and device tests are completed.
+- Next integration step: inspect and adapt the donor's existing rent/solar/gas save fields; migrate without losing old saves; then add contextual property/phone controls for installation, refuelling and household load priorities.
