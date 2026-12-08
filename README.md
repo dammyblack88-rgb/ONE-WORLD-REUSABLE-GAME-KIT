@@ -43,3 +43,11 @@ Start here before opening Copilot Agent: [Implementation status, what is missing
 Then follow the [Copilot integration prompt](docs/COPILOT_INTEGRATION_PROMPT.md), the [premium open-world blueprint](docs/PREMIUM_OPEN_WORLD_PRODUCT_BLUEPRINT.md), and the [integration handoff](docs/INTEGRATION_HANDOFF.md).
 
 **Important:** this repository is a donor kit, not a replacement for the original ONE WORLD project. Back up and inspect the original project before porting any systems.
+
+## Neighbourhood life and asset production
+
+A tested, engine-independent sanitation simulation now models toilet condition/cleanliness, household water reserves, waste collection, drain blockage, rain-related standing water and paid maintenance actions. It is a gameplay abstraction, not a public-health or flood prediction model, and is not yet connected to the playable runtime.
+
+The free GLB/PBR asset workflow, Blender export rules, licence register requirements and mobile optimisation gates are documented in [ASSET_PIPELINE_AND_NEIGHBOURHOOD_LIFE.md](docs/ASSET_PIPELINE_AND_NEIGHBOURHOOD_LIFE.md). Every asset's exact licence must be verified before inclusion; free download does not automatically mean commercial redistribution permission.
+
+Run `npm test` and `npm run build` before proposing integration. Keep the original game untouched until its own backup, architecture inspection and integration approval are complete.
