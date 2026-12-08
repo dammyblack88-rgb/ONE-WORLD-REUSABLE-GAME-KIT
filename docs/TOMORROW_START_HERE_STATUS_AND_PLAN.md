@@ -209,3 +209,39 @@ The following systems were added after the original inventory above. Check the l
 - Added `validateLagosCompoundLayout` and tests in `game/tests/lagos-compound-layout.test.js` for deterministic output, housing variants, bounds, required facilities and malformed data.
 - Important: this is a procedural placement/site-plan data layer only. It does not yet create Three.js meshes, textures, collision, road connections, NPC routines, functional plumbing/electricity or walkable building interiors. The current layout rules are generic archetypes, not surveyed real Lagos parcels. Renderer integration and visual/device QA remain separate milestones.
 - Next: add a Three.js adapter that consumes these placement records using shared geometry/materials and instancing, then connect generated compounds to real OSM parcel/road chunks without overwriting the original game's map pipeline.
+
+
+## Playable compound integration + release preparation (2026-12-08)
+
+### Implemented in the donor kit
+- `game/systems/lagos-compound-visual.js` converts the deterministic compound plan into lightweight Three.js meshes using shared geometries and Lambert materials, with shadows/post-processing avoided.
+- `game/main.js` now creates a face-me-I-face-you compound at the edge of the existing street scene, adds an access path aligned with the open gate, extends walking bounds, adds basic room/perimeter collision checks and a gate-area interaction message.
+- The compound visual includes room blocks, roof surfaces, gate and perimeter walls, shared courtyard, toilet/bathroom blocks, water point, generator pad, waste point, optional kiosk, drainage, utility poles, elevated water storage, laundry line, seating and planter details.
+- `game/tests/lagos-compound-visual.test.js` checks the Three.js scene adapter. Latest completed CI for the compound visual integration passed syntax, tests, production build and artifact upload: run 48155396443.
+- Follow-up commits align the access path with the compound gate and add lived-in details. Their checks are running; do not call those newest commits green until their Actions runs complete.
+
+### Known limitations — do not overstate
+- This is a low-poly procedural scene addition, not AAA graphics or a finished GTA-scale world. It has no photorealistic textures, detailed human animation, interior room traversal, dynamic traffic, combat, aircraft, multiplayer service, online accounts, cloud saves or full Lagos GIS integration.
+- The new compound uses approximate archetype dimensions, not surveyed parcels or verified building footprints. It is one demonstrator compound, not a full generated Lagos district.
+- The existing globe and global/state catalogues are previews. Selecting a country/state does not make that place playable.
+- Browser/Android performance, touch navigation around the new compound, save/restore, and PWA offline behavior still require physical QA on the Samsung Galaxy A06 and the office PC. CI is not device QA.
+
+### Public deployment is prepared but NOT triggered
+- Added `.github/workflows/publish-pages.yml`, a manual GitHub Pages deployment workflow. It requires the operator to explicitly tick `confirm_public_release`; the default is false.
+- Before publishing: set repository Settings → Pages → Build and deployment → Source to GitHub Actions; run the test/build workflow; test the site on desktop and Android; verify no debug errors, missing assets or broken save behavior; then manually run “Publish ONE WORLD to GitHub Pages” and explicitly approve public release.
+- Do not run the publish workflow until the user approves after testing. A public URL is not available yet.
+
+### Tomorrow's safe integration sequence
+1. On the office PC, make a dated full backup of `C:\OneWorldGame`, including `src`, `public\data\lagos`, `tools`, package files, local assets, saves and uncommitted changes. Verify backup size and file count.
+2. Inspect original game's current branch/status and run its existing tests/build before touching anything. Keep it as the authoritative playable project.
+3. Clone this donor kit into a separate folder and compare module interfaces. Do not copy donor `main.js`, package lockfiles or entire `game/` over the original project.
+4. Selectively port the compound generator and adapter only after confirming Three.js version/material conventions, coordinate scale, collision/streaming architecture and existing Lagos OSM chunk schema.
+5. Integrate one compound in a disposable test branch, run original tests/build, then compare screenshots and frame rate. Keep a rollback commit and the untouched backup.
+6. Only after successful desktop and A06 checks, decide whether to publish this donor demo or the integrated original game. Never describe the globe's unplayable destinations as travel-ready.
+
+### Immediate manual smoke test
+- Open the Vite preview on a desktop browser and walk left from the main street along the new access path to the compound gate.
+- Enter the courtyard through the central opening; check that room blocks and boundary walls do not trap the player or block the entrance.
+- Walk back to the street; enter and drive the danfo; verify existing kiosk, jobs, plot, phone, globe and save controls still work.
+- Test portrait and landscape on Android. Check that the joystick, action buttons, phone, map and capture UI do not cover one another.
+- Capture before/after screenshots and note any visual glitches. No automated screenshot or physical-device validation has been completed yet.
