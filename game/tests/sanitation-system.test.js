@@ -12,6 +12,8 @@ test('creates bounded sanitation state for a shared Lagos compound', () => {
   assert.equal(state.version, 1);
   assert.equal(state.householdCount, 8);
   assert.equal(getSanitationSummary(state).toiletStatus, 'usable');
+  const neglected = createSanitationState({ toiletCondition: 22, toiletCleanliness: 18 });
+  assert.equal(getSanitationSummary(neglected).toiletStatus, 'broken-and-dirty');
 });
 
 test('low water and heavy toilet use worsen cleanliness', () => {
