@@ -51,3 +51,8 @@ A tested sanitation simulation is connected to the donor runtime through the in-
 The free GLB/PBR asset workflow, Blender export rules, licence register requirements and mobile optimisation gates are documented in [ASSET_PIPELINE_AND_NEIGHBOURHOOD_LIFE.md](docs/ASSET_PIPELINE_AND_NEIGHBOURHOOD_LIFE.md). Every asset's exact licence must be verified before inclusion; free download does not automatically mean commercial redistribution permission.
 
 Run `npm test` and `npm run build` before proposing integration. Keep the original game untouched until its own backup, architecture inspection and integration approval are complete.
+
+
+## Lagos geographic-to-3D production pipeline
+
+The visual target and technical contract for converting real Lagos OSM roads and building footprints into streamed 3D world tiles is documented in [LAGOS_GEOGRAPHIC_TO_3D_WORLD_PIPELINE.md](docs/LAGOS_GEOGRAPHIC_TO_3D_WORLD_PIPELINE.md). It defines geographic provenance, deterministic tiling, road/building generation, Lagos asset families, mobile performance gates and safe integration with the original game. This is a production specification; the complete pipeline and photorealistic output are not yet implemented.
