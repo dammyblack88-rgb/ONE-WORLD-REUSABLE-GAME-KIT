@@ -47,17 +47,24 @@ export function createLagosOsmTileVisual(tile, { y = 0, roadY = 0.025, includeRo
   if (includeRoads) for (const road of tile.roads) {
     const pts = road.points;
     const half = Math.max(1.25, Number(road.width) / 2);
-    if (!Array.isArray(pts) || pts.length < 2) continue;
-    // One continuous ribbon per way: shared cross-sections prevent gaps at bends.
-    const clean = pts.filter((p, i) => p && Number.isFinite(p.x) && Number.isFinite(p.z) &&
-      (i === 0 || Math.hypot(p.x - pts[i - 1].x, p.z - pts[i - 1].z) >= 0.05));
+    if (!Array.isArray(pts) || pts.length < 2 || !Number.isFinite(half)) continue;
+    // Validate each coordinate before de-duplicating; a malformed previous point
+    // must not cause the next valid point to be lost.
+    const clean = [];
+    for (const point of pts) {
+      if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.z)) continue;
+      const previous = clean[clean.length - 1];
+      if (!previous || Math.hypot(point.x - previous.x, point.z - previous.z) >= 0.05) clean.push(point);
+    }
     if (clean.length < 2) continue;
     const segments = [];
     for (let i = 0; i < clean.length - 1; i++) {
       const dx = clean[i + 1].x - clean[i].x, dz = clean[i + 1].z - clean[i].z;
       const len = Math.hypot(dx, dz);
+      if (!Number.isFinite(len) || len < 0.05) continue;
       segments.push({ x: -dz / len, z: dx / len });
     }
+    if (segments.length !== clean.length - 1) continue;
     const positions = [], indices = [];
     for (let i = 0; i < clean.length; i++) {
       let nx, nz;
