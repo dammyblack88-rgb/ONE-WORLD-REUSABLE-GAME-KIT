@@ -59,7 +59,7 @@ export function buildLagosOsmTiles(collection,{origin=[3.3792,6.6018],tileSize=2
         const lanes=Number(tags.lanes);
         const width=Number(tags.width);
         const estimatedWidth=Number.isFinite(width)&&width>0?width:Number.isFinite(lanes)&&lanes>0?lanes*3.2:({motorway:14,trunk:12,primary:10,secondary:8,tertiary:7,residential:5,service:3.5,living_street:4}[highway]||5);
-        tile.roads.push({id:`${id}#${li}`,sourceId:id,name:tags.name||null,highway,oneway:tags.oneway||'no',surface:tags.surface||null,width:clamp(estimatedWidth,2.5,32),widthProvenance:tags.width?'osm-tag':tags.lanes?'derived-from-osm-lanes':'road-class-estimate',points});
+        tile.roads.push({id:`${id}#${li}`,sourceId:id,name:tags.name||null,highway,oneway:tags.oneway||'no',surface:tags.surface||null,lanes:Number.isFinite(lanes)&&lanes>0?lanes:null,bridge:tags.bridge||null,tunnel:tags.tunnel||null,layer:Number.isFinite(Number(tags.layer))?Number(tags.layer):0,access:tags.access||null,width:clamp(estimatedWidth,2.5,32),widthProvenance:tags.width?'osm-tag':tags.lanes?'derived-from-osm-lanes':'road-class-estimate',points});
         tile.sourceFeatureCount++;
       }
     }
