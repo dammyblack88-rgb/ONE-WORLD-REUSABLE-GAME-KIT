@@ -18,8 +18,9 @@ function cleanRing(points){
   return out.length>=3&&Math.abs(ringArea(out))>.5?out:null;
 }
 function featureId(f){return `${f.type||'feature'}/${f.id??'unknown'}`;}
-function isBuilding(f){return f.tags?.building&&f.geometry?.type==='Polygon';}
-function isRoad(f){return ['LineString','MultiLineString'].includes(f.geometry?.type)&&/^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|service|living_street|road)$/i.test(f.tags?.highway||'');}
+function featureTags(f){return f?.properties?.tags||f?.tags||f?.properties||{};}
+function isBuilding(f){return Boolean(featureTags(f).building)&&['Polygon','MultiPolygon'].includes(f.geometry?.type);}
+function isRoad(f){return ['LineString','MultiLineString'].includes(f.geometry?.type)&&/^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|service|living_street|road)$/i.test(featureTags(f).highway||'');}
 
 /**
  * Converts an Overpass-style GeoJSON FeatureCollection into deterministic,
@@ -34,10 +35,11 @@ export function buildLagosOsmTiles(collection,{origin=[3.3792,6.6018],tileSize=2
   const ensure=(key)=>{if(!tiles.has(key))tiles.set(key,{id:key,bounds:null,roads:[],buildings:[],sourceFeatureCount:0});return tiles.get(key);};
   for(const f of collection.features){
     if(!f?.geometry||!f.properties)continue;
-    const props=f.properties, osmType=props.osm_type||props.type||'feature', osmId=props.osm_id??props.id??f.id;
-    const id=`${osmType}/${osmId??'unknown'}`, tags=props.tags||props;
+    const props=f.properties||{}, osmType=props.osm_type||props.type||'way', osmId=props.osm_id??props.id??f.id;
+    const id=`${osmType}/${osmId??'unknown'}`, tags=featureTags(f);
     if(isBuilding(f)){
-      const rings=f.geometry.coordinates.map(r=>cleanRing(r.filter(validPoint).map(([lon,lat])=>project(Number(lon),Number(lat),origin[0],origin[1]))));
+      const polygon=f.geometry.type==='Polygon'?f.geometry.coordinates:f.geometry.coordinates[0];
+      const rings=polygon.map(r=>cleanRing(r.filter(validPoint).map(([lon,lat])=>project(Number(lon),Number(lat),origin[0],origin[1]))));
       if(!rings[0]){warnings.push({id,reason:'invalid-building-outer-ring'});continue;}
       const appearance=inferLagosBuildingAppearance({sourceId:id,tags,neighbourhood,seed});
       const xs=rings[0].map(p=>p.x),zs=rings[0].map(p=>p.z);
