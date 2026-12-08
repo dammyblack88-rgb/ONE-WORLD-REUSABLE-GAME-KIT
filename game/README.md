@@ -12,6 +12,7 @@ Serve the repository root with a static web server, then open `/game/`. Three.js
 - Cash, energy and time HUD.
 - Local save/load buttons with periodic autosave to this browser's local storage.
 - Basic player collision against the kiosk and parked danfo, plus street boundary limits.
+- Lightweight ambient pedestrian movement to make the street feel inhabited.
 - World navigation panel with rotating globe treatment, country selection and Nigeria's 36 states plus FCT destination list.
 - Mobile-responsive interface, capped pixel ratio and disabled shadows for low-end hardware.
 
