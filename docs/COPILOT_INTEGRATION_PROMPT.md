@@ -94,13 +94,12 @@ When adapting it to the original game, do not transplant demo coordinates, colli
 The donor includes `tools/prepare-tomorrow.ps1`. From PowerShell on the office PC:
 
 ```powershell
+git clone --branch factory-foundation --single-branch https://github.com/dammyblack88-rgb/ONE-WORLD-REUSABLE-GAME-KIT.git "C:\OneWorldGame-DonorKit"
 Set-ExecutionPolicy -Scope Process Bypass
 & "C:\OneWorldGame-DonorKit\tools\prepare-tomorrow.ps1"
 ```
 
-Important: the script expects the original project at `C:\OneWorldGame`. It makes a timestamped full backup, verifies file count and byte count, and clones the donor to `C:\OneWorldGame-DonorKit` only if that destination does not already exist. It does not edit the original project. If it reports a mismatch or insufficient disk space, stop and resolve that before any integration. If the donor folder already exists, the script deliberately does not pull or overwrite it.
-
-If the donor is not cloned yet, first clone it manually into the expected folder, then run the script to verify the original backup; or update only the donor destination after confirming the actual folder path. Never point the script's source at the donor.
+Important: clone only if `C:\OneWorldGame-DonorKit` does not already exist. The script expects the original project at `C:\OneWorldGame`. It makes a timestamped full backup, verifies file count and byte count, and never edits the original project. It deliberately does not pull or overwrite an existing donor folder. If it reports a mismatch or insufficient disk space, stop and resolve that before integration. Never point the script's source at the donor.
 
 ## Publishing safety
 A manual-only GitHub Pages workflow now exists at `.github/workflows/publish-pages.yml`. It defaults to no publication and requires an explicit approval input. Do not run it until the user has tested the build on desktop and Samsung Galaxy A06 and explicitly approves public release. Configure repository Pages source to GitHub Actions first.
