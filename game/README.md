@@ -19,6 +19,8 @@ The game now bundles Three.js locally. The built app does not need a remote Thre
 - Staged home construction using sand, cement and blocks.
 - Solar installation as a simplified alternative to grid bills.
 - Local save/load and autosave.
+- Manual character creator with saved display name, skin-tone and clothing palettes. Photo-based likeness is not yet implemented.
+- Experimental WebRTC local Wi-Fi session module is available for integration/testing; it exchanges offer/answer codes manually and has not yet been wired into the game UI or validated across devices.
 - Screenshot capture with native device share sheet where supported; otherwise saves a PNG for the player to share manually.
 - Country/state navigation catalogue and a lightweight globe visual.
 - PWA manifest and service-worker cache for offline app-shell use after initial loading.
