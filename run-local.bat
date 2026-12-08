@@ -1,6 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+start "" http://localhost:4173
 where py >nul 2>nul
 if %errorlevel%==0 (
   py -3 -m http.server 4173
