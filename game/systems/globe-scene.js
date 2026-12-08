@@ -49,6 +49,22 @@ export function createGlobeScene() {
   for (let i = 0; i < 650; i++) { const radius=7+random()*10, theta=random()*Math.PI*2, phi=Math.acos(2*random()-1); starPositions.push(radius*Math.sin(phi)*Math.cos(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.sin(theta)); }
   const starGeometry = new THREE.BufferGeometry(); starGeometry.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
   scene.add(new THREE.Points(starGeometry,new THREE.PointsMaterial({color:0xd7e9ff,size:.035,sizeAttenuation:true,transparent:true,opacity:.8})));
+  let targetMarker = null;
+  function focusOn(latitude, longitude, zoom = 1.12) {
+    const lat = THREE.MathUtils.clamp(Number(latitude) || 0, -89, 89) * Math.PI / 180;
+    const lon = THREE.MathUtils.clamp(Number(longitude) || 0, -180, 180) * Math.PI / 180;
+    earth.rotation.set(lat, -lon, 0);
+    earth.scale.setScalar(THREE.MathUtils.clamp(zoom, 1, 1.28));
+    velocity = 0;
+    if (targetMarker) { earth.remove(targetMarker); targetMarker.traverse(node => { node.geometry?.dispose(); node.material?.dispose(); }); }
+    const marker = new THREE.Group();
+    const position = new THREE.Vector3(1.565 * Math.cos(lat) * Math.sin(lon), 1.565 * Math.sin(lat), 1.565 * Math.cos(lat) * Math.cos(lon));
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.035, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+    dot.position.copy(position); marker.add(dot);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.075, .009, 5, 24), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+    ring.position.copy(position.clone().multiplyScalar(1.012)); ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1), position.clone().normalize()); marker.add(ring);
+    earth.add(marker); targetMarker = marker;
+  }
   let velocity = 0, dragging = false, lastX = 0;
   function pointerDown(event) { dragging=true; lastX=event.clientX; elementPointerCapture(event); }
   let activeElement = null;
@@ -56,7 +72,7 @@ export function createGlobeScene() {
   function pointerMove(event) { if(!dragging)return; const dx=event.clientX-lastX; lastX=event.clientX; earth.rotation.y += dx*.008; velocity=dx*.0009; }
   function pointerUp(event) { dragging=false; try { if(activeElement?.hasPointerCapture(event.pointerId))activeElement.releasePointerCapture(event.pointerId); } catch {} }
   return {
-    scene, camera, earth,
+    scene, camera, earth, focusOn,
     resize(width,height) { camera.aspect=Math.max(.1,width/Math.max(1,height)); camera.updateProjectionMatrix(); },
     update(delta) { if(!dragging){earth.rotation.y+=velocity*delta*60;velocity*=Math.pow(.94,delta*60);} earth.rotation.x=THREE.MathUtils.lerp(earth.rotation.x,-.12,.015); },
     attach(element) { element.addEventListener('pointerdown',pointerDown);element.addEventListener('pointermove',pointerMove);element.addEventListener('pointerup',pointerUp);element.addEventListener('pointercancel',pointerUp);return ()=>{element.removeEventListener('pointerdown',pointerDown);element.removeEventListener('pointermove',pointerMove);element.removeEventListener('pointerup',pointerUp);element.removeEventListener('pointercancel',pointerUp);}; }
