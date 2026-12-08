@@ -168,3 +168,14 @@ The following systems were added after the original inventory above. Check the l
 - Production/offline-ready build: passed.
 - Standalone artifact: `one-world-standalone-build` (available from the Actions run; expires 2026-12-22).
 - This validates syntax, unit tests and build in GitHub CI. It does not validate the Android file picker, Samsung A06 performance, touch behavior or visual quality on a physical device.
+
+
+## Geographic destination navigation milestone (2026-12-08)
+
+- Added `game/systems/world-geography.js` with a curated list of 10 country-centre coordinates and all 36 Nigerian states plus FCT (37 approximate state-centre coordinates).
+- Added tests in `game/tests/world-geography.test.js` for catalogue coverage, coordinate ranges, fallback behavior and clear availability labels.
+- The globe now has `focusOn(latitude, longitude)`: selecting a country/state rotates the 3D sphere toward its approximate centre, changes zoom slightly and displays a highlighted marker.
+- The world selector is connected to the country/state catalogue. Lagos is the initial Nigeria selection. A status notice explicitly distinguishes the starter-scene catalogue from destinations that are not playable.
+- These are approximate geographic centres for navigation previews, not official administrative boundaries, surveyed coordinates, street data or satellite imagery. The globe's land texture is still a stylised illustration; it is not an accurate country-boundary map.
+- Selecting a destination does not teleport the player or claim the destination is playable. Full state/city packages, licensed boundary datasets, GIS-to-globe mapping, street navigation and world streaming remain future work.
+- Physical Android touch/performance QA remains outstanding.
