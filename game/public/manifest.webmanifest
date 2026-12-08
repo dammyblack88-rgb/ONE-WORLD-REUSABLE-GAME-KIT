@@ -1,0 +1,12 @@
+{
+  "name": "ONE WORLD — Living Lagos",
+  "short_name": "ONE WORLD",
+  "description": "Build a life. Explore the world. Create your story.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "icons": []
+}
