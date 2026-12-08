@@ -131,7 +131,7 @@ export function getSanitationSummary(state) {
   return {
     day: state.day,
     sanitationRisk: state.sanitationRisk,
-    toiletStatus: state.toiletCondition < 30 ? 'broken' : state.toiletCleanliness < 30 ? 'dirty' : 'usable',
+    toiletStatus: state.toiletCondition < 30 && state.toiletCleanliness < 35 ? 'broken-and-dirty' : state.toiletCondition < 30 ? 'broken' : state.toiletCleanliness < 35 ? 'dirty' : state.toiletCleanliness < 60 ? 'needs-cleaning' : 'usable',
     waterStatus: state.waterReserve < 20 ? 'critical' : state.waterReserve < 45 ? 'low' : 'available',
     drainStatus: state.drainBlockage > 70 ? 'blocked' : state.drainBlockage > 35 ? 'partly-blocked' : 'flowing',
     wasteStatus: state.wasteLoad > 75 ? 'overflowing' : state.wasteLoad > 40 ? 'needs-collection' : 'managed',
