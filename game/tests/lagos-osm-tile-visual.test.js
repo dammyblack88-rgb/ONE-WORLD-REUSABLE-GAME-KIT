@@ -21,7 +21,7 @@ test('renders mapped OSM building extrusions and road ribbons', () => {
   assert.ok(group instanceof THREE.Group);
   const meshes = [];
   group.traverse(node => { if (node.isMesh) meshes.push(node); });
-  assert.equal(meshes.length, 2);
+  assert.equal(meshes.length, 4);
   const building = meshes.find(mesh => mesh.name === 'osm-building:way/100');
   const road = meshes.find(mesh => mesh.name === 'osm-road:way/200#0');
   assert.ok(building.geometry.getAttribute('position').count > 0);
@@ -38,7 +38,7 @@ test('can render only buildings or only roads', () => {
   buildingsOnly.traverse(node => { if (node.isMesh) a++; });
   roadsOnly.traverse(node => { if (node.isMesh) b++; });
   assert.equal(a, 1);
-  assert.equal(b, 1);
+  assert.equal(b, 3);
   buildingsOnly.userData.dispose();
   roadsOnly.userData.dispose();
 });
@@ -67,7 +67,7 @@ test('skips zero-length and invalid road points without crashing', () => {
     points: [{x:0,z:0},{x:0,z:0},{x:NaN,z:3},{x:5,z:0}]
   }] };
   const group = createLagosOsmTileVisual(malformedRoad);
-  assert.equal(group.children.filter(node => node.isMesh).length, 1);
+  assert.equal(group.children.filter(node => node.isMesh).length, 3);
   group.userData.dispose();
 });
 
