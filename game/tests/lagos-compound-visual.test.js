@@ -19,6 +19,9 @@ test('compound visual creates a Three.js group with rendered meshes', () => {
   assert.ok(namedMeshes.has('broken-shared-toilet-door'));
   assert.ok(namedMeshes.has('shared-toilet-dirty-water'));
   assert.equal(visual.userData.layout, layout);
+  assert.equal(visual.userData.buildingAppearances.length, layout.rooms.length);
+  assert.ok(new Set(visual.userData.buildingAppearances.map(item => item.facade.paint)).size > 1, 'compound rooms should have varied facade colours');
+  assert.ok(visual.userData.buildingAppearances.every(item => item.provenance.appearance === 'procedural-inference'));
   visual.userData.dispose();
 });
 
