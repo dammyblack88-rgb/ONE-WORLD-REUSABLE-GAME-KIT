@@ -16,6 +16,57 @@ export function createLagosOsmTileVisual(tile, { y = 0, roadY = 0.025, includeRo
   const colorFor = value => {
     try { return new THREE.Color(value || '#c9b99f'); } catch { return new THREE.Color('#c9b99f'); }
   };
+
+// Build a flat quad strip alongside a road segment. Pavements remain separate
+// geometry so the road centreline and mapped width are never modified.
+function createPavementGeometry(points, roadHalfWidth, pavementWidth, side, y) {
+  const positions = [], indices = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i], b = points[i + 1];
+    const dx = b.x - a.x, dz = b.z - a.z, length = Math.hypot(dx, dz);
+    if (!Number.isFinite(length) || length < 0.05) continue;
+    const nx = -dz / length * side, nz = dx / length * side;
+    const innerA = [a.x + nx * roadHalfWidth, y, a.z + nz * roadHalfWidth];
+    const outerA = [a.x + nx * (roadHalfWidth + pavementWidth), y, a.z + nz * (roadHalfWidth + pavementWidth)];
+    const innerB = [b.x + nx * roadHalfWidth, y, b.z + nz * roadHalfWidth];
+    const outerB = [b.x + nx * (roadHalfWidth + pavementWidth), y, b.z + nz * (roadHalfWidth + pavementWidth)];
+    const base = positions.length / 3;
+    positions.push(...innerA, ...outerA, ...innerB, ...outerB);
+    indices.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+  }
+  if (!indices.length) return null;
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+function segmentIntersection(a, b, c, d) {
+  const rx = b.x - a.x, rz = b.z - a.z, sx = d.x - c.x, sz = d.z - c.z;
+  const denominator = rx * sz - rz * sx;
+  if (Math.abs(denominator) < 1e-8) return null;
+  const qx = c.x - a.x, qz = c.z - a.z;
+  const t = (qx * sz - qz * sx) / denominator;
+  const u = (qx * rz - qz * rx) / denominator;
+  if (t < 0.001 || t > 0.999 || u < 0.001 || u > 0.999) return null;
+  return { x: a.x + t * rx, z: a.z + t * rz };
+}
+
+function createJunctionGeometry(x, z, radius, y, sides = 12) {
+  const positions = [x, y, z], indices = [];
+  for (let i = 0; i < sides; i++) {
+    const angle = (i / sides) * Math.PI * 2;
+    positions.push(x + Math.cos(angle) * radius, y, z + Math.sin(angle) * radius);
+    indices.push(0, i + 1, ((i + 1) % sides) + 1);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
   if (includeBuildings) for (const building of tile.buildings) {
     const ring = building.footprint?.[0];
     const height = Number(building.appearance?.heightMetres);
@@ -100,7 +151,50 @@ export function createLagosOsmTileVisual(tile, { y = 0, roadY = 0.025, includeRo
     mesh.name = 'osm-road:' + road.id;
     mesh.userData = { sourceId: road.sourceId, name: road.name, highway: road.highway, width: road.width, widthProvenance: road.widthProvenance, joinedCorners: true };
     root.add(mesh);
+    // A modest raised-edge pavement strip on both sides; deliberately simple
+    // quads keep geometry inexpensive and can be replaced by junction-aware
+    // kerbs after the pilot road graph is available.
+    const pavementWidth = Math.max(0.8, Math.min(1.8, half * 0.45));
+    for (const side of [-1, 1]) {
+      const pavement = createPavementGeometry(clean, half, pavementWidth, side, roadY + 0.012);
+      if (!pavement) continue;
+      const sidewalk = new THREE.Mesh(pavement, material('pavement', '#aaa69c', THREE.DoubleSide));
+      sidewalk.name = 'osm-pavement:' + road.id + ':' + side;
+      sidewalk.userData = { sourceId: road.sourceId, generatedFrom: 'road-width-estimate', width: pavementWidth };
+      root.add(sidewalk);
+    }
   }
+
+  // Add small road-surface patches where mapped centre-lines cross. Grade-
+  // separated roads are excluded when OSM bridge/tunnel/layer tags say so.
+  if (includeRoads) {
+    const candidates = [];
+    for (const road of tile.roads) {
+      if (road.bridge === true || road.tunnel === true || Number(road.layer || 0) !== 0) continue;
+      const pts = (road.points || []).filter(p => p && Number.isFinite(p.x) && Number.isFinite(p.z));
+      if (pts.length < 2) continue;
+      const width = Number(road.width);
+      const half = Number.isFinite(width) && width > 0 ? Math.max(1.25, width / 2) : 2;
+      for (let i = 0; i < pts.length - 1; i++) candidates.push({ a: pts[i], b: pts[i + 1], half, roadId: road.id });
+    }
+    const junctions = [];
+    for (let i = 0; i < candidates.length; i++) for (let j = i + 1; j < candidates.length; j++) {
+      if (candidates[i].roadId === candidates[j].roadId) continue;
+      const point = segmentIntersection(candidates[i].a, candidates[i].b, candidates[j].a, candidates[j].b);
+      if (!point || junctions.some(existing => Math.hypot(existing.x - point.x, existing.z - point.z) < 0.75)) continue;
+      junctions.push({ ...point, radius: Math.max(candidates[i].half, candidates[j].half) * 1.15 });
+    }
+    for (const junction of junctions) {
+      const patch = new THREE.Mesh(
+        createJunctionGeometry(junction.x, junction.z, junction.radius, roadY + 0.003),
+        material('junction', '#454747', THREE.DoubleSide)
+      );
+      patch.name = 'osm-road-junction';
+      patch.userData = { generatedFrom: 'mapped-centreline-intersection' };
+      root.add(patch);
+    }
+  }
+
   root.userData.dispose = () => {
     root.traverse(node => { if (node.isMesh) node.geometry.dispose(); });
     for (const mat of materials.values()) mat.dispose();
