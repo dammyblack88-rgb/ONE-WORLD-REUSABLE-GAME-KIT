@@ -122,3 +122,21 @@ Before merging anything, demonstrate:
 - No Google Maps/Earth tile or 3D asset scraping. Follow OSM ODbL attribution and source licences.
 - Never delete/replace original maps, files, save keys or dependencies without explaining the reason and receiving approval.
 - After each phase, report changed files, tests run, failures, remaining gaps and exact next step.
+
+
+## Phone-session additions (2026-12-08)
+
+The following systems were added after the original inventory above. Check the latest Actions run before treating the combined build as validated.
+
+- `game/systems/achievements.js`: event-driven achievement catalogue, counters, unlock state and progress. Connected to the donor runtime for first start, first paid job, first rent payment, completed home and first story chapter. State is saved with the local sandbox save.
+- `game/systems/story-mode.js`: optional authored Lagos opening chapter with branching choices and multiple outcomes. It is not forced on sandbox players.
+- `game/systems/story-replay.js`: validated, bounded replay export/import format containing chapter/scene/choice IDs only; no player profile or private identity fields.
+- `game/main.js` and `game/index.html`: a diegetic phone panel exposes the optional story and achievement list. Story slot is stored separately from sandbox progress. Completed story can export a JSON replay file.
+- `game/systems/globe-scene.js`: real Three.js sphere scene with procedural Earth map texture, atmosphere, star field, drag rotation and inertia. It reuses the existing renderer rather than creating a second WebGL context, important for mobile devices.
+- World panel now moves the existing renderer canvas into the globe viewport and switches render scenes. Needs real Samsung A06 touch testing and visual QA; do not call the globe fully geographic or satellite-accurate. Its texture is an original stylised procedural illustration, not a GIS map.
+
+### New limitations to keep explicit
+- Story Replay is a portable choice-log package, not yet a full deterministic recording of NPC/world simulation, and there is no public upload/download service or moderation pipeline.
+- Achievements are local-save achievements only; no server verification, cross-device sync, leaderboards or payout programme.
+- The globe is now an actual 3D rotating sphere but country selection is still the existing catalogue UI; no real country boundary data, city-level globe picking, satellite imagery or travel streaming is connected yet.
+- Story UI currently uses simple buttons in a phone panel; it still needs authored cinematic presentation, audio and integration into the main game's interaction language.
