@@ -1,0 +1,31 @@
+# ONE WORLD — Living Lagos (Game Foundation)
+
+A separate, playable game build inside the reusable kit. It does not modify the user's existing game.
+
+## Run
+Serve the repository root with a static web server, then open `/game/`. Three.js is loaded from jsDelivr, so an internet connection is required for this build.
+
+## Implemented in this build
+- Lightweight Three.js third-person street scene with procedural buildings, sidewalks, trees, kiosk, pedestrians and Lagos danfo.
+- Player movement, keyboard controls, touch joystick, drag camera look and proximity interactions.
+- Enter/exit the danfo and basic vehicle driving/steering.
+- Cash, energy and time HUD.
+- World navigation panel with rotating globe treatment, country selection and Nigeria's 36 states plus FCT destination list.
+- Mobile-responsive interface, capped pixel ratio and disabled shadows for low-end hardware.
+
+## Controls
+- Desktop: WASD/arrows move; drag to look; E interact; F enter/exit danfo; Shift run; M world map.
+- Mobile: left joystick moves; drag the scene to look; INTERACT and ENTER DANFO buttons.
+
+## Important status
+This is a real playable foundation, not a completed open-world game. The world is a procedural blockout; the globe is a lightweight visual/navigation control, not yet a geographically accurate rendered Earth. Country destinations are catalogue/navigation placeholders until verified regional map packages exist. The vehicle system is an initial arcade handling loop, not production traffic simulation. No save system, collision mesh, NPC AI, multiplayer, aircraft gameplay, final character rigs, payment system or advertising delivery is claimed.
+
+## Next build sequence
+1. Browser smoke test on Android and desktop; fix errors and input issues.
+2. Add collision/navigation mesh and save/load.
+3. Connect verified Nigeria state and Lagos map chunks.
+4. Add traffic, pedestrians with schedules, shop/economy loops and transport routes.
+5. Add real globe geometry and sourced country boundaries; keep country licensing/attribution.
+6. Build transport, aircraft, business advertising and asset pipeline in tested modules.
+
+Do not merge into the existing game until its repository is inspected, backed up, and a separate integration branch is approved by the user.
