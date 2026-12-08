@@ -80,8 +80,7 @@ export async function joinLanHost(code, { onMessage, onState } = {}) {
   const answer = await peer.createAnswer();
   await peer.setLocalDescription(answer);
   await waitForIceGathering(peer);
-  const connection = await connectionReady;
-  return { peer, connection, code: encodeSessionDescription(peer.localDescription) };
+  return { peer, connectionReady, code: encodeSessionDescription(peer.localDescription) };
 }
 
 export async function completeLanHandshake(hostPeer, answerCode) {
