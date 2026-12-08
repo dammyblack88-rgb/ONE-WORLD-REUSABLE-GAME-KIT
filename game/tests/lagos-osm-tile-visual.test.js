@@ -70,3 +70,28 @@ test('skips zero-length and invalid road points without crashing', () => {
   assert.equal(group.children.filter(node => node.isMesh).length, 1);
   group.userData.dispose();
 });
+
+test('adds mapped junction patches and separate pavement strips', () => {
+  const crossing = { id: 'crossing', buildings: [], roads: [
+    { id: 'road/a', sourceId: 'road/a', width: 8, points: [{x:-20,z:0},{x:20,z:0}] },
+    { id: 'road/b', sourceId: 'road/b', width: 6, points: [{x:0,z:-20},{x:0,z:20}] }
+  ] };
+  const group = createLagosOsmTileVisual(crossing);
+  const junctions = group.children.filter(node => node.name === 'osm-road-junction');
+  const pavements = group.children.filter(node => node.name.startsWith('osm-pavement:'));
+  assert.equal(junctions.length, 1);
+  assert.equal(junctions[0].userData.generatedFrom, 'mapped-centreline-intersection');
+  assert.equal(pavements.length, 4);
+  assert.ok(pavements.every(node => node.geometry.getAttribute('position').count === 4));
+  group.userData.dispose();
+});
+
+test('does not create a junction for grade-separated road crossings', () => {
+  const crossing = { id: 'bridge', buildings: [], roads: [
+    { id: 'road/a', width: 8, points: [{x:-20,z:0},{x:20,z:0}] },
+    { id: 'road/b', width: 6, bridge: 'yes', layer: 1, points: [{x:0,z:-20},{x:0,z:20}] }
+  ] };
+  const group = createLagosOsmTileVisual(crossing);
+  assert.equal(group.children.filter(node => node.name === 'osm-road-junction').length, 0);
+  group.userData.dispose();
+});
