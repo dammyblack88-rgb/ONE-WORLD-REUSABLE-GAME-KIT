@@ -9,9 +9,16 @@ Serve the repository root with a static web server, then open `/game/`. Three.js
 - Lightweight Three.js third-person street scene with procedural buildings, sidewalks, trees, kiosk, pedestrians and Lagos danfo.
 - Player movement, keyboard controls, touch joystick, drag camera look and proximity interactions.
 - Enter/exit the danfo and basic vehicle driving/steering.
-- Cash, energy, hunger, thirst and time HUD with gradual needs depletion.\n- Neighbourhood kiosk shop: purchase a meal (₦300 in-game) or water (₦150 in-game) to restore needs; purchases use game cash only.
+- New character starts with ₦0; earn simulated wages through timed delivery shifts.
+- Rent accrues each in-game day until the player builds a home; electricity bills accrue while relying on the NEPA grid.
+- Buy sand, cement and blocks for a starter house on the family plot; completing the material requirements ends rent payments.
+- Refill cooking gas or save for a one-time solar installation to avoid grid electricity bills.
+- Cash, energy, hunger, thirst and time HUD with gradual needs depletion.
+- Neighbourhood kiosk shop: purchase a meal (₦300 in-game) or water (₦150 in-game) to restore needs; purchases use game cash only.
 - Local save/load buttons with periodic autosave to this browser's local storage.
-- Basic player collision against the kiosk and parked danfo, plus street boundary limits.\n- Kiosk proximity interaction opens a mobile-friendly in-game supply shop.\n- Work-board and family-plot interactions open the life-management panel for jobs, rent, NEPA bills, gas, solar and house construction.
+- Basic player collision against the kiosk and parked danfo, plus street boundary limits.
+- Kiosk proximity interaction opens a mobile-friendly in-game supply shop.
+- Work-board and family-plot interactions open the life-management panel for jobs, rent, NEPA bills, gas, solar and house construction.
 - Lightweight ambient pedestrian movement to make the street feel inhabited.
 - World navigation panel with rotating globe treatment, country selection and Nigeria's 36 states plus FCT destination list.
 - Mobile-responsive interface, capped pixel ratio and disabled shadows for low-end hardware.
@@ -27,7 +34,7 @@ This is a real playable foundation, not a completed open-world game. The world i
 1. Browser smoke test on Android and desktop; fix errors and input issues.
 2. Add collision/navigation mesh and save/load.
 3. Connect verified Nigeria state and Lagos map chunks.
-4. Add traffic, pedestrians with schedules, shop/economy loops and transport routes.
+4. Expand employment into multiple jobs, delivery routes and player-owned businesses; add NEPA outage events and deeper household simulation.
 5. Add real globe geometry and sourced country boundaries; keep country licensing/attribution.
 6. Build transport, aircraft, business advertising and asset pipeline in tested modules.
 
