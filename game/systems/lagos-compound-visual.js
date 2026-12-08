@@ -19,7 +19,12 @@ export function createLagosCompoundVisual(layout, { x = -24, z = -68 } = {}) {
     door: new THREE.MeshLambertMaterial({ color: 0x503b2d }),
     metal: new THREE.MeshLambertMaterial({ color: 0x42494b }),
     water: new THREE.MeshLambertMaterial({ color: 0x397e9b }),
-    green: new THREE.MeshLambertMaterial({ color: 0x486a43 })
+    green: new THREE.MeshLambertMaterial({ color: 0x486a43 }),
+    stain: new THREE.MeshLambertMaterial({ color: 0x51483a }),
+    rust: new THREE.MeshLambertMaterial({ color: 0x704632 }),
+    dirtyWater: new THREE.MeshLambertMaterial({ color: 0x566b50 }),
+    brokenDoor: new THREE.MeshLambertMaterial({ color: 0x493126 }),
+    ceramic: new THREE.MeshLambertMaterial({ color: 0xb8b6a9 })
   };
   const geometries = new Map();
   const boxGeometry = (w,h,d) => {
@@ -71,10 +76,30 @@ export function createLagosCompoundVisual(layout, { x = -24, z = -68 } = {}) {
       case 'open-courtyard':
         add(item.width,.035,item.depth,mats.concrete,x,.005,z);
         break;
-      case 'toilet-block': case 'bathroom-block': case 'private-toilet-zone':
+      case 'toilet-block': {
+        // The shared toilet is deliberately neglected in this starter compound:
+        // an open entrance, damaged door, stained surfaces and a small leak are visible.
+        const side=.16, frontZ=z+item.depth/2-side/2, backZ=z-item.depth/2+side/2;
+        add(item.width,2.1,side,mats.wallAlt,x,1.05,backZ);
+        add(side,2.1,item.depth,mats.wallAlt,x-item.width/2+side/2,1.05,z);
+        add(side,2.1,item.depth,mats.wallAlt,x+item.width/2-side/2,1.05,z);
+        add((item.width-.9)/2,2.1,side,mats.wallAlt,x-(item.width+.9)/4,1.05,frontZ);
+        add((item.width-.9)/2,2.1,side,mats.wallAlt,x+(item.width+.9)/4,1.05,frontZ);
+        add(item.width+.12,.14,item.depth+.12,mats.roofAlt,x,2.14,z);
+        add(.42,1.28,.07,mats.brokenDoor,x-.2,.66,z+item.depth/2+.04,.32);
+        add(.28,.18,.07,mats.rust,x+.25,.18,z+item.depth/2+.045);
+        add(.46,.055,.34,mats.dirtyWater,x+.62,.018,z+item.depth/2+.38);
+        add(.12,.8,.12,mats.rust,x+item.width/2+.16,.55,z-.45);
+        add(.34,.26,.34,mats.ceramic,x+.18,.14,z-.42);
+        add(.3,.48,.08,mats.ceramic,x+.18,.48,z-.66);
+        add(.52,.025,.38,mats.stain,x-.72,.014,z+item.depth/2-.2);
+        add(.36,.025,.28,mats.stain,x+.7,.014,z-.45);
+        break;
+      }
+      case 'bathroom-block': case 'private-toilet-zone':
         add(item.width,2.1,item.depth,mats.wallAlt,x,1.05,z);
         add(item.width+.12,.14,item.depth+.12,mats.roofAlt,x,2.14,z);
-        add(.72,1.65,.07,mats.door,x, .82,z+item.depth/2+.04);
+        add(.72,1.65,.07,mats.door,x,.82,z+item.depth/2+.04);
         break;
       case 'borehole-or-tap-point':
         add(.9,.45,.9,mats.concrete,x,.22,z);
