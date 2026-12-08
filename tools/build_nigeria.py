@@ -92,6 +92,8 @@ def match_state(feature, units):
         "federalcapitalterritoryabuja": "federalcapitalterritory",
     }
     candidate = aliases.get(candidate, candidate)
+    if "federalcapitalterritory" in candidate:
+        candidate = "federalcapitalterritory"
     for unit in units:
         wanted = norm(unit["name"])
         if candidate == wanted or (unit["slug"] == "fct-abuja" and candidate in {"fct", "abuja", "federalcapitalterritory"}):
