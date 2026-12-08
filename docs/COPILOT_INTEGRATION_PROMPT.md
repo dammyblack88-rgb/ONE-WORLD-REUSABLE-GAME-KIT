@@ -1,3 +1,11 @@
+# STOP — Start with the current handoff status
+
+Before doing anything, read `docs/TOMORROW_START_HERE_STATUS_AND_PLAN.md`. It is the current implementation inventory and step-by-step integration order. Then read `docs/PREMIUM_OPEN_WORLD_PRODUCT_BLUEPRINT.md` and `docs/INTEGRATION_HANDOFF.md`.
+
+**First task is inspection and backup, not coding.** The original game is the source of truth. Do not overwrite it, replace its entry point, or merge the donor wholesale. Return an architecture report and proposed file-by-file plan before editing. Keep all work on a separate integration branch and preserve all existing saves, map chunks, dependencies and uncommitted work.
+
+---
+
 # Copilot Agent prompt — integrate ONE WORLD standalone systems safely
 
 You are working inside the user's EXISTING ONE WORLD game repository. The existing project is the source of truth. The separate reusable game kit is only a donor of systems and reference implementations.
