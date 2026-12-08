@@ -1,0 +1,124 @@
+# TOMORROW — Start Here (ONE WORLD)
+
+This file is the handoff checklist for the coding agent. Read it before changing code.
+
+## Repositories and safety
+
+**Donor / reusable kit:** https://github.com/dammyblack88-rgb/ONE-WORLD-REUSABLE-GAME-KIT/tree/factory-foundation  
+**Donor branch:** `factory-foundation`  
+**Expected existing local game:** `C:\OneWorldGame` (verify this exists; do not assume)  
+**Expected existing game engine:** Vite + Three.js + cannon-es, but inspect the actual current files and package versions first.
+
+The donor is a separate foundation. It is NOT the main game and must never replace the original game. The existing game is the source of truth for its Lagos map, player controller, vehicles, save data, assets and current gameplay.
+
+## Current donor implementation inventory
+
+### Present in donor (implemented at starter/foundation level)
+| System | Current state | Important limits |
+|---|---|---|
+| Third-person street scene | Present | Small procedural blockout; not AAA art |
+| Desktop movement/camera | Present | Basic keyboard and drag camera |
+| Mobile movement | Present | Touch joystick and touch actions |
+| Danfo | Present | Basic local enter/drive/exit loop |
+| Starting economy | Present | Starts with ₦0 |
+| Needs and kiosk | Present | Simplified hunger/thirst and food/water |
+| Jobs | Present | Three starter jobs and destination markers; donor coordinates are temporary |
+| Opportunity director | Present | Paced optional leads; not a large authored mission system |
+| Rent and utilities | Present | Simulated daily rent and grid bill |
+| Cooking gas | Present | Refill flag; no detailed consumption yet |
+| Solar | Present | Simplified bill avoidance; no battery/wiring simulation |
+| House construction | Present | Foundation/walls/roof stages in donor handoff; verify exact current implementation and tests before porting |
+| Character creator | Present | Name, skin palette and clothing palette; no photo likeness |
+| Save/load | Present | Local browser save; must be migrated into host save system |
+| Screenshot capture | Present | PNG and native share sheet where supported |
+| PWA/offline shell | Present | Requires first successful load; browser storage dependent |
+| Globe/country/state catalogue | Present | Lightweight globe treatment/catalogue; NOT a fully modelled Earth navigation experience |
+| Nigeria states data | Present | State catalogue data; not 37 fully playable locations |
+| LAN helper | Experimental | WebRTC offer/answer helper only; not connected to game state/UI and not verified on two devices |
+| Tests/build | Present | Node tests and Vite production build in CI |
+
+### Exists elsewhere in donor but is not the playable street scene
+- `src/core/entity-registry.js`, `src/core/event-bus.js`
+- `src/integration/world-adapter.js`
+- `src/systems/economy.js`, `needs.js`, `traffic.js`
+- `test/systems.test.js`
+- `tools/build_global.py`, `tools/build_nigeria.py`
+- `data/nigeria/states.json`
+
+Inspect whether these modules are prototypes, tested utilities or connected to runtime before using them. Do not assume the global builder produces complete playable countries.
+
+## Not implemented / not production-ready
+- Premium cinematic visual quality or GTA-level fidelity.
+- A genuinely detailed, touch-rotatable 3D Earth with country-to-city-to-street zoom and transitions.
+- Full, verified Lagos coverage in this donor; it is only a compact procedural scene.
+- Complete 36 states + FCT as playable, authored regions; global cities/countries as playable worlds.
+- A fully authored default story campaign, branching cast and cinematic missions.
+- A full endless simulation with deep NPC schedules, relationships, traffic AI, economy, property market and emergent events.
+- Story Exchange: publish, download and replay another player's story run.
+- Achievement/progression service.
+- Guest-first profile architecture with optional secure account, cloud save and account recovery.
+- Real-money creator rewards, payout, KYC/tax/fraud/legal systems. Do not advertise cash earning as available.
+- Full weapon inventory/combat system. Any future weapons are fictional in-game equipment only, age/rating-aware, balanced and never a real-world marketplace.
+- Aircraft, airport/airline systems, ships and complete transport network.
+- Working LAN multiplayer; internet multiplayer; authoritative server; anti-cheat; moderation.
+- Video recording, replay editor, livestreaming and direct social API posting/replies. Current capture is screenshot-only.
+- High quality interiors, custom character animation, voice acting, soundscape and cinematics.
+
+## Required order of work tomorrow
+
+### Phase 0 — Preserve and inspect (mandatory; no feature coding yet)
+1. Confirm the real existing game path. If `C:\OneWorldGame` is absent, ask the owner to locate it; do not create an empty replacement.
+2. Record `git status`, current branch, latest commit, package files, project structure and uncommitted changes.
+3. Make a timestamped full backup outside the project folder. Include uncommitted work and local map data. Do not overwrite an earlier backup.
+4. If the original folder is not a Git repository, preserve it as a full backup first; initialize Git only on a separate copy if needed and with owner approval.
+5. Create a separate integration branch in the original repository (never work directly on main).
+6. Read `docs/INTEGRATION_HANDOFF.md`, `docs/PREMIUM_OPEN_WORLD_PRODUCT_BLUEPRINT.md`, this file and `docs/COPILOT_INTEGRATION_PROMPT.md`.
+7. Produce a concise architecture report and a file-by-file integration plan. Wait for approval before any destructive or broad edits.
+
+### Phase 1 — Port the safest reusable gameplay systems
+Priority order:
+1. Save migration adapter (preserve all old saves; backup and rollback).
+2. Economy/needs/jobs as engine-independent modules where possible.
+3. Optional paced opportunity director connected to real map POIs and existing interaction system.
+4. Construction stages and rent/utilities, using the real world/property interaction system.
+5. Avatar appearance settings (do not add photo/biometric capture).
+6. Screenshot capture.
+7. Tests and desktop/mobile smoke checks.
+
+Do not copy donor `game/main.js`, `game/index.html` or `game/style.css` over the original. Adapt the logic and UI to the existing game architecture.
+
+### Phase 2 — Replace generic UI with the product experience
+- Keep normal play full-screen and world-first.
+- No generic web dashboard or permanent generic tab bar.
+- Use contextual in-world interactions: phone, wallet, map, vehicle dashboard, wardrobe, property documents, noticeboard/radio and pause settings.
+- Build the rotating globe as a dedicated 3D navigation scene with touch drag, inertia, zoom and country/region/city selection.
+- Mark only built and tested regions as playable.
+- Use premium composition, materials, lighting, animation and sound while preserving the Intel HD 530 / 12GB performance budget.
+
+### Phase 3 — New content systems (separate milestones)
+- Story Mode and Living Sandbox as separate selectable modes/save slots.
+- Author a short, high-quality opening story chapter; story remains optional.
+- Achievements and meaningful non-pay-to-win unlocks.
+- Consent-based story replay packages sandboxed from the recipient's primary save.
+- LAN multiplayer only after real two-device tests.
+- Online features/accounts/rewards only after security, privacy, moderation and compliance design.
+
+## Tomorrow's first test gate
+Before merging anything, demonstrate:
+- Existing game launches and the original Lagos map is still present.
+- Existing save loads unchanged.
+- A new player can start with ₦0.
+- A job can be accepted, physically completed at a real POI and paid once.
+- Rent/utility/material transactions persist across reload.
+- Old save migration and rollback are tested.
+- Build and tests pass.
+- No material FPS regression on the target desktop.
+
+## Agent rules
+- Work in small, reviewable commits. One system at a time.
+- No paid services, subscriptions, hosted AI, cloud spending or model downloads.
+- No huge asset/model downloads without approval.
+- No fake UI, fake playable countries, fake multiplayer, fake payouts or placeholder features represented as complete.
+- No Google Maps/Earth tile or 3D asset scraping. Follow OSM ODbL attribution and source licences.
+- Never delete/replace original maps, files, save keys or dependencies without explaining the reason and receiving approval.
+- After each phase, report changed files, tests run, failures, remaining gaps and exact next step.
