@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101820">
+<title>ONE WORLD — Lagos First Steps</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#fff;background:#101820}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.panel{background:#101820d9;border:1px solid #ffffff24;border-radius:12px;padding:10px 12px;backdrop-filter:blur(8px);box-shadow:0 5px 24px #0005}
+.brand{font-weight:900;letter-spacing:.13em;font-size:12px;color:#f4b45f}.district{font-size:12px;color:#d7dce0;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(48px,1fr));gap:7px;min-width:180px}.stat{font-size:10px;color:#b7c0c8}.stat b{display:block;font-size:14px;color:white;margin-top:2px}
+#hint{position:fixed;left:50%;top:18%;transform:translateX(-50%);font-size:12px;text-align:center;max-width:80vw;pointer-events:none}
+#bottom{position:fixed;left:12px;right:12px;bottom:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#joystick{width:116px;height:116px;border-radius:50%;border:1px solid #ffffff55;background:#10182070;position:relative;pointer-events:auto;touch-action:none}
+#stick{position:absolute;width:48px;height:48px;left:33px;top:33px;border-radius:50%;background:#f4b45fcc;border:2px solid #fff9;box-shadow:0 2px 12px #0008}
+#actions{display:flex;gap:9px;align-items:end;pointer-events:auto}
+.action{width:58px;height:58px;border-radius:50%;border:1px solid #ffffff66;background:#101820cc;color:#fff;font-weight:800;font-size:11px;touch-action:none}
+.action.primary{background:#b36b27e8}
+#toast{position:fixed;left:50%;bottom:145px;transform:translateX(-50%);background:#101820e8;border:1px solid #ffffff30;border-radius:10px;padding:9px 13px;font-size:12px;max-width:85vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+#help{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:10px;color:#d3d8dc;background:#101820a8;padding:7px 10px;border-radius:8px;pointer-events:none}
+@media(min-width:800px){#joystick{opacity:.45}#help{bottom:18px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="top">
+ <div class="panel"><div class="brand">ONE WORLD</div><div class="district">LAGOS · MAINLAND DISTRICT</div></div>
+ <div class="panel stats">
+  <div class="stat">CASH<b id="cash">₦2,500</b></div>
+  <div class="stat">TIME<b id="clock">08:00</b></div>
+  <div class="stat">DAY<b id="day">MON 01</b></div>
+  <div class="stat">HUNGER<b id="hunger">100%</b></div>
+  <div class="stat">ENERGY<b id="energy">100%</b></div>
+  <div class="stat">THIRST<b id="thirst">100%</b></div>
+ </div>
+</div>
+<div id="hint" class="panel">Explore your neighbourhood. Walk towards the yellow danfo.</div>
+<div id="bottom">
+ <div id="joystick"><div id="stick"></div></div>
+ <div id="actions"><button class="action" id="look">LOOK</button><button class="action primary" id="interact">INTERACT</button></div>
+</div>
+<div id="toast"></div>
+<div id="help">WASD / ARROWS to walk · drag to look · E to interact</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+
+const mount=document.querySelector('#game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9fc4d3);
+scene.fog=new THREE.Fog(0x9fc4d3,38,145);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,220);
+camera.position.set(0,1.7,8);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=false;
+mount.appendChild(renderer.domElement);
+
+const hemi=new THREE.HemisphereLight(0xe7f4ff,0x76604a,2.0);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe0b3,2.1);sun.position.set(-25,35,18);scene.add(sun);
+const mat=(color,roughness=.9,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const asphalt=mat(0x34383b),concrete=mat(0xaaa39a),sand=mat(0xb99b72),white=mat(0xe8e1d3),yellow=mat(0xe5a82d,.68),green=mat(0x315c43),leaf=mat(0x49734a),dark=mat(0x20272a),glass=new THREE.MeshStandardMaterial({color:0x42616a,roughness:.3,metalness:.15});
+const box=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o);return o};
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),sand);ground.rotation.x=-Math.PI/2;ground.position.y=-.08;scene.add(ground);
+box(13,.12,150,asphalt,0,0,-35);
+for(let z=-105;z<40;z+=8){box(.13,.012,3,white,0,.07,z);}
+box(3,.16,150,concrete,-8,.02,-35);box(3,.16,150,concrete,8,.02,-35);
+for(let side of [-1,1]){
+ for(let i=0;i<12;i++){
+  const z=-100+i*12, w=5+(i%3)*1.5,h=5+(i%4)*2,d=6+(i%2)*2,x=side*(12+w/2);
+  const colors=[0xc58f66,0xd4c1a0,0x9eaa9c,0xb67c57,0xc4b69c];
+  const b=box(w,h,d,mat(colors[i%colors.length]),x,h/2-.02,z);
+  box(w+.12,.18,d+.12,mat(0x574d43),x,h+.05,z);
+  for(let wy=1.6;wy<h-1;wy+=2.1)for(let wx=-w/2+1;wx<w/2;wx+=2.2)box(.75,.9,.06,glass,x+wx,wy,z+d/2+.04);
+ }
+ for(let i=0;i<8;i++){
+  const z=-92+i*15,x=side*10.5;
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,3.1,5),mat(0x755238));trunk.position.set(x,1.5,z);scene.add(trunk);
+  const crown=new THREE.Mesh(new THREE.SphereGeometry(1.5,6,5),leaf);crown.scale.set(1.2,.45,1);crown.position.set(x,3.4,z);scene.add(crown);
+  box(.12,3.4,.12,dark,side*9.4,1.7,z+4);
+  box(.6,.12,.2,yellow,side*9.4,3.3,z+4);
+ }
+}
+// Danfo bus and a parked kiosk
+const bus=new THREE.Group();scene.add(bus);bus.position.set(4.7,.05,-18);
+const body=new THREE.Mesh(new THREE.BoxGeometry(2.5,2.25,5.4),yellow);body.position.y=1.25;bus.add(body);
+const roof=new THREE.Mesh(new THREE.BoxGeometry(2.45,.18,5.25),mat(0xd5d3c8));roof.position.y=2.4;bus.add(roof);
+for(const z of [-1.7,0,1.7]){const win=new THREE.Mesh(new THREE.BoxGeometry(2.53,.72,1.25),glass);win.position.set(0,1.72,z);bus.add(win);}
+for(const x of [-1.28,1.28])for(const z of [-1.8,1.8]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.2,10),dark);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.48,z);bus.add(wheel);}
+const sign=new THREE.Mesh(new THREE.BoxGeometry(.9,.28,.05),mat(0x172a22));sign.position.set(0,2.05,2.73);bus.add(sign);
+const signText=document.createElement('canvas');signText.width=256;signText.height=64;const ctx=signText.getContext('2d');ctx.fillStyle='#fff';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText('LAGOS',128,44);
+const tex=new THREE.CanvasTexture(signText);const label=new THREE.Mesh(new THREE.PlaneGeometry(.8,.2),new THREE.MeshBasicMaterial({map:tex,transparent:true}));label.position.set(0,2.05,2.77);bus.add(label);
+box(2.5,1.7,2.1,mat(0x8b5b37),-5,.85,-22);box(2.6,.15,2.2,mat(0x34583d),-5,1.8,-22);
+for(let i=0;i<4;i++){const person=new THREE.Group();person.position.set(-3+i*1.5,.05,-12-i*4);scene.add(person);const shirt=mat([0x7a3f2d,0x294d68,0x6b6a36,0x633f65][i]);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.8,3,6),shirt);torso.position.y=1.05;person.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.22,8,7),mat(0x754b32));head.position.y=1.72;person.add(head);}
+
+let yaw=0,pitch=0,walk=0,cash=2500,hunger=100,energy=100,thirst=100,minutes=480,day=1;
+const keys={};let moveX=0,moveY=0,interactNear=false;
+const toast=document.querySelector('#toast');
+function say(s){toast.textContent=s;toast.style.opacity=1;clearTimeout(say.t);say.t=setTimeout(()=>toast.style.opacity=0,2300);}
+function updateHud(){document.querySelector('#cash').textContent='₦'+cash.toLocaleString('en-NG');document.querySelector('#hunger').textContent=Math.round(hunger)+'%';document.querySelector('#energy').textContent=Math.round(energy)+'%';document.querySelector('#thirst').textContent=Math.round(thirst)+'%';document.querySelector('#clock').textContent=String(Math.floor(minutes/60)%24).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');document.querySelector('#day').textContent='MON '+String(day).padStart(2,'0');}
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')interact();});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function interact(){const p=camera.position;const dx=p.x-bus.position.x,dz=p.z-bus.position.z;if(Math.hypot(dx,dz)<5.5){say('Danfo conductor: Where you dey go? Transport fare is ₦300. (Ride system coming next.)');}else if(Math.hypot(p.x+5,p.z+22)<5){say('Neighbourhood kiosk. Food and water services are coming next.');}else say('Explore the street and find the yellow danfo.');}
+document.querySelector('#interact').addEventListener('click',interact);
+const joy=document.querySelector('#joystick'),stick=document.querySelector('#stick');let joyId=null;
+function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const len=Math.hypot(dx,dy),max=36;if(len>max){dx=dx/len*max;dy=dy/len*max;}stick.style.transform='translate('+dx+'px,'+dy+'px)';moveX=dx/max;moveY=dy/max;}
+joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e);});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e);});
+function joyEnd(){joyId=null;moveX=moveY=0;stick.style.transform='translate(0,0)';}
+joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
+let lookId=null,lastX=0,lastY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;}});
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId===lookId){yaw-=(e.clientX-lastX)*.004;pitch=Math.max(-.8,Math.min(.8,pitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY;}});
+renderer.domElement.addEventListener('pointerup',()=>lookId=null);renderer.domElement.addEventListener('pointercancel',()=>lookId=null);
+let last=performance.now(),elapsed=0;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;
+ const forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-moveY;
+ const strafe=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+moveX;
+ if(keys.q)yaw+=dt*1.5;if(keys.r)yaw-=dt*1.5;
+ const mag=Math.hypot(forward,strafe);if(mag>.05){const speed=(keys.shift?5.2:3.2)*dt;camera.position.x+=((Math.sin(yaw)*forward+Math.cos(yaw)*strafe)/Math.max(1,mag))*speed;camera.position.z+=((-Math.cos(yaw)*forward+Math.sin(yaw)*strafe)/Math.max(1,mag))*speed;walk+=dt*9;energy=Math.max(0,energy-dt*.16);}
+ camera.position.x=THREE.MathUtils.clamp(camera.position.x,-7.1,7.1);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-108,7);
+ camera.position.y=1.7+Math.sin(walk)*.025*(mag>.05?1:0);
+ camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
+ minutes+=dt*.22;if(minutes>=1440){minutes=0;day++;}hunger=Math.max(0,hunger-dt*.025);thirst=Math.max(0,thirst-dt*.04);
+ const near=Math.hypot(camera.position.x-bus.position.x,camera.position.z-bus.position.z)<5.5;
+ document.querySelector('#hint').textContent=near?'Press INTERACT / E to speak to the danfo conductor.':'Explore your neighbourhood. Find the yellow danfo.';
+ if(Math.floor(elapsed)%5===0)updateHud();
+ const daylight=.72+.28*Math.sin((minutes/1440)*Math.PI*2-Math.PI/2);hemi.intensity=1.2+daylight*.9;sun.intensity=1.0+daylight*1.4;
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));});
+updateHud();
+</script>
+</body></html>
