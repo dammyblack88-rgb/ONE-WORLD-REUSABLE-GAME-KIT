@@ -10,3 +10,5 @@
 .globe-stage{width:min(65vw,360px);aspect-ratio:1;margin:auto;position:relative;overflow:hidden;border-radius:50%;background:radial-gradient(circle,#102b43,#030915 72%);box-shadow:0 0 70px #2c93a755,inset 0 0 45px #020a18;touch-action:pan-y}.globe-stage canvas{display:block;width:100%;height:100%;border-radius:50%;touch-action:pan-y}@media(max-width:680px){.globe-stage{width:min(62vw,260px)}}
 
 .shared-replay{margin-top:12px;padding:14px;border:1px solid #e8b66b66;border-radius:12px;background:#0d171f}.shared-replay p{font-size:14px;line-height:1.65;color:#f1eee5}.shared-replay[hidden]{display:none}
+
+.destination-status{padding:10px 12px;margin:10px 0 14px;border-left:2px solid #d9ad67;background:#ffffff0b;color:#e9d8b8;font-size:12px;line-height:1.55;border-radius:0 8px 8px 0}
