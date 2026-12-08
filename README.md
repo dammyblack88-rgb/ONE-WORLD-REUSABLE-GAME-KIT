@@ -46,7 +46,7 @@ Then follow the [Copilot integration prompt](docs/COPILOT_INTEGRATION_PROMPT.md)
 
 ## Neighbourhood life and asset production
 
-A tested, engine-independent sanitation simulation now models toilet condition/cleanliness, household water reserves, waste collection, drain blockage, rain-related standing water and paid maintenance actions. It is a gameplay abstraction, not a public-health or flood prediction model, and is not yet connected to the playable runtime.
+A tested sanitation simulation is connected to the donor runtime through the in-world phone: toilet condition/cleanliness, household water reserves, waste collection, drain blockage, paid maintenance actions and daily deterioration persist with the local sandbox save. Rain-related standing water is covered by the engine-independent simulation tests but is not yet driven by an in-game weather system. This is a gameplay abstraction, not a public-health or flood prediction model. Physical device QA remains outstanding.
 
 The free GLB/PBR asset workflow, Blender export rules, licence register requirements and mobile optimisation gates are documented in [ASSET_PIPELINE_AND_NEIGHBOURHOOD_LIFE.md](docs/ASSET_PIPELINE_AND_NEIGHBOURHOOD_LIFE.md). Every asset's exact licence must be verified before inclusion; free download does not automatically mean commercial redistribution permission.
 
