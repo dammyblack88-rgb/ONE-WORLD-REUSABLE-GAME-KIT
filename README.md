@@ -34,3 +34,12 @@ Countries are indexed by ISO-3. Administrative levels ADM0–ADM5 are downloaded
 The main game must not be altered or integrated until all 36 Nigerian states plus FCT have validated geography/place packages, Lagos mainland and Third Mainland Bridge both approaches are complete and playable, Lagos Island, Victoria Island, Ikoyi and Lekki connect continuously, QA and human play-tests pass, and the user explicitly approves. See [COPILOT_HANDOFF.md](./COPILOT_HANDOFF.md).
 
 Built by Afolabi Oluwadamilare Simeon — SimeonJr Studios.
+
+
+## Tomorrow's coding-agent handoff
+
+Start here before opening Copilot Agent: [Implementation status, what is missing, and safe integration plan](docs/TOMORROW_START_HERE_STATUS_AND_PLAN.md).
+
+Then follow the [Copilot integration prompt](docs/COPILOT_INTEGRATION_PROMPT.md), the [premium open-world blueprint](docs/PREMIUM_OPEN_WORLD_PRODUCT_BLUEPRINT.md), and the [integration handoff](docs/INTEGRATION_HANDOFF.md).
+
+**Important:** this repository is a donor kit, not a replacement for the original ONE WORLD project. Back up and inspect the original project before porting any systems.
