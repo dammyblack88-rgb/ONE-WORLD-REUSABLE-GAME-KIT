@@ -86,9 +86,9 @@ export function createLagosCompoundVisual(layout, { x = -24, z = -68 } = {}) {
         add((item.width-.9)/2,2.1,side,mats.wallAlt,x-(item.width+.9)/4,1.05,frontZ);
         add((item.width-.9)/2,2.1,side,mats.wallAlt,x+(item.width+.9)/4,1.05,frontZ);
         add(item.width+.12,.14,item.depth+.12,mats.roofAlt,x,2.14,z);
-        add(.42,1.28,.07,mats.brokenDoor,x-.2,.66,z+item.depth/2+.04,.32);
+        const damagedDoor=add(.42,1.28,.07,mats.brokenDoor,x-.2,.66,z+item.depth/2+.04,.32); damagedDoor.name='broken-shared-toilet-door';
         add(.28,.18,.07,mats.rust,x+.25,.18,z+item.depth/2+.045);
-        add(.46,.055,.34,mats.dirtyWater,x+.62,.018,z+item.depth/2+.38);
+        const dirtyPuddle=add(.46,.055,.34,mats.dirtyWater,x+.62,.018,z+item.depth/2+.38); dirtyPuddle.name='shared-toilet-dirty-water';
         add(.12,.8,.12,mats.rust,x+item.width/2+.16,.55,z-.45);
         add(.34,.26,.34,mats.ceramic,x+.18,.14,z-.42);
         add(.3,.48,.08,mats.ceramic,x+.18,.48,z-.66);
