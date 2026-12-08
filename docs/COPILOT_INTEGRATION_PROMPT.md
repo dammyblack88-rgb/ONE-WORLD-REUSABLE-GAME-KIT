@@ -1,0 +1,59 @@
+# Copilot Agent prompt — integrate ONE WORLD standalone systems safely
+
+You are working inside the user's EXISTING ONE WORLD game repository. The existing project is the source of truth. The separate reusable game kit is only a donor of systems and reference implementations.
+
+Donor repository:
+https://github.com/dammyblack88-rgb/ONE-WORLD-REUSABLE-GAME-KIT/tree/factory-foundation
+
+## Absolute safety rules
+1. Do not rebuild, replace, reset, re-scaffold or overwrite the existing game.
+2. Before edits, inspect git status, current branch, all project entry points, package files, current map/world system, player controller, save system and assets.
+3. Make a full timestamped backup of the project and all uncommitted changes.
+4. Create a new integration branch. Never commit integration work directly to the existing main branch.
+5. Preserve the existing Lagos OSM map packages, chunks, roads, buildings, POIs, player controller, vehicle physics, UI and saved player data.
+6. Do not remove or replace existing dependencies without proving they are unused.
+7. Do not add paid APIs, cloud services, subscriptions, AI tokens or recurring spend.
+8. Do not claim a feature is integrated or working until it has been run and tested.
+
+## First inspect and report
+- Identify framework, engine, bundler, Three.js version, physics, input, world coordinates and asset pipeline.
+- Identify current save keys/schema and create a migration plan that preserves existing saves.
+- Identify current Lagos map streaming API and coordinate reference.
+- Identify current player/NPC/vehicle systems.
+- Compare donor files and list conflicts before changing anything.
+
+## Donor files and systems
+- `game/systems/life-sim.js`: pure economy, daily bills and staged construction rules.
+- `game/systems/jobs.js`: job catalogue, deadlines, destination checks.
+- `game/systems/mission-director.js`: paced optional opportunity drops.
+- `game/systems/avatar.js`: manual avatar profile and palette data.
+- `game/systems/capture.js`: screenshot capture and device share-sheet helper.
+- `game/systems/lan-session.js`: experimental WebRTC LAN handshake helper. It is not yet connected to gameplay or tested between devices; do not expose it as a finished multiplayer feature.
+- `game/main.js`, `game/index.html`, `game/style.css`: standalone demonstration only. Do not copy these over the host game.
+- `docs/EXPERIENCE_AND_CONNECTIVITY_VISION.md`: product direction.
+- `docs/INTEGRATION_HANDOFF.md`: compatibility notes.
+
+## Integration order
+1. Add and test pure economy/job/mission/avatar modules in the host project's own module conventions.
+2. Adapt them to the existing player, interaction, UI and map APIs.
+3. Rebind job destinations to verified Lagos POIs and real road routes. Never reuse the demo's blockout coordinates as final map coordinates.
+4. Add save migration: retain old values, add new optional fields, validate data and keep a rollback copy.
+5. Integrate screenshot capture only after checking browser support and privacy.
+6. Keep the current game fully playable after every small integration step.
+7. Add LAN multiplayer only as a separate experiment after single-player is stable. Test two devices on the same Wi-Fi, no mobile data, with clear host/join and failure handling.
+8. Keep optional story mode separate from free-life sandbox. Do not force story missions on players.
+9. Do not attempt to add global countries, aircraft, social account posting or livestreaming as fake placeholders. Build and test each system in a separate milestone.
+
+## Quality gates
+- Run existing tests before edits and after every integration milestone.
+- Run production build.
+- Test keyboard, touch, camera, collisions, vehicle and Lagos streaming.
+- Test existing save load before and after migration.
+- Test economy at zero cash, job completion and expiry, bills, solar and all construction stages.
+- Test old save migration and rollback.
+- Test screenshot export on desktop and Android.
+- Measure frame rate and memory on Intel HD 530 / 12GB RAM class hardware.
+- Report exact files changed, test outputs, known limitations and remaining work.
+
+## Required first response from the agent
+Do not edit immediately. First give a concise architecture report, backup plan, conflicts and integration sequence. Then implement the smallest safe milestone and test it before continuing.
