@@ -11,7 +11,7 @@ Serve the repository root with a static web server, then open `/game/`. Three.js
 - Enter/exit the danfo and basic vehicle driving/steering.
 - Cash, energy, hunger, thirst and time HUD with gradual needs depletion.\n- Neighbourhood kiosk shop: purchase a meal (₦300 in-game) or water (₦150 in-game) to restore needs; purchases use game cash only.
 - Local save/load buttons with periodic autosave to this browser's local storage.
-- Basic player collision against the kiosk and parked danfo, plus street boundary limits.\n- Kiosk proximity interaction opens a mobile-friendly in-game supply shop.
+- Basic player collision against the kiosk and parked danfo, plus street boundary limits.\n- Kiosk proximity interaction opens a mobile-friendly in-game supply shop.\n- Work-board and family-plot interactions open the life-management panel for jobs, rent, NEPA bills, gas, solar and house construction.
 - Lightweight ambient pedestrian movement to make the street feel inhabited.
 - World navigation panel with rotating globe treatment, country selection and Nigeria's 36 states plus FCT destination list.
 - Mobile-responsive interface, capped pixel ratio and disabled shadows for low-end hardware.
@@ -21,7 +21,7 @@ Serve the repository root with a static web server, then open `/game/`. Three.js
 - Mobile: left joystick moves; drag the scene to look; INTERACT and ENTER DANFO buttons.
 
 ## Important status
-This is a real playable foundation, not a completed open-world game. The world is a procedural blockout; the globe is a lightweight visual/navigation control, not yet a geographically accurate rendered Earth. Country destinations are catalogue/navigation placeholders until verified regional map packages exist. The vehicle system is an initial arcade handling loop, not production traffic simulation. No production collision mesh, NPC AI, multiplayer, aircraft gameplay, final character rigs, payment system or advertising delivery is claimed. Save data is local to the current browser/device and is not cloud-synchronised.
+This is a real playable foundation, not a completed open-world game. The world is a procedural blockout; the globe is a lightweight visual/navigation control, not yet a geographically accurate rendered Earth. Country destinations are catalogue/navigation placeholders until verified regional map packages exist. The vehicle system is an initial arcade handling loop, not production traffic simulation. No production collision mesh, advanced NPC AI, multiplayer, aircraft gameplay, final character rigs, real payments or advertising delivery is claimed. The current job is a timed starter delivery shift, and housing/utility costs are simulated game rules. Save data is local to the current browser/device and is not cloud-synchronised.
 
 ## Next build sequence
 1. Browser smoke test on Android and desktop; fix errors and input issues.
