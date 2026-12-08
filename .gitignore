@@ -1,0 +1,9 @@
+# Generated geographic data (download locally; do not commit bulk extracts)
+data/nigeria/boundaries/*.geojson
+data/nigeria/boundaries/source-metadata.json
+data/nigeria/boundaries/state-index.json
+data/nigeria/osm/raw/*.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
