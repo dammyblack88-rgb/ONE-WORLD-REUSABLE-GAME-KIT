@@ -46,3 +46,27 @@ test('can render only buildings or only roads', () => {
 test('rejects malformed tile input', () => {
   assert.throws(() => createLagosOsmTileVisual(null), /valid OSM tile/);
 });
+
+test('builds one continuous road ribbon through mapped bends', () => {
+  const bentTile = { id: 'bend', buildings: [], roads: [{
+    id: 'way/bend', sourceId: 'way/bend', width: 6, surface: 'asphalt',
+    points: [{x:0,z:0},{x:10,z:0},{x:10,z:10}]
+  }] };
+  const group = createLagosOsmTileVisual(bentTile);
+  const mesh = group.children.find(node => node.isMesh);
+  assert.ok(mesh);
+  assert.equal(mesh.geometry.getAttribute('position').count, 6);
+  assert.equal(mesh.geometry.index.count, 12);
+  assert.equal(mesh.userData.joinedCorners, true);
+  group.userData.dispose();
+});
+
+test('skips zero-length and invalid road points without crashing', () => {
+  const malformedRoad = { id: 'way/noise', buildings: [], roads: [{
+    id: 'way/noise', width: 4,
+    points: [{x:0,z:0},{x:0,z:0},{x:NaN,z:3},{x:5,z:0}]
+  }] };
+  const group = createLagosOsmTileVisual(malformedRoad);
+  assert.equal(group.children.filter(node => node.isMesh).length, 1);
+  group.userData.dispose();
+});
