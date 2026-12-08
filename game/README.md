@@ -9,9 +9,9 @@ Serve the repository root with a static web server, then open `/game/`. Three.js
 - Lightweight Three.js third-person street scene with procedural buildings, sidewalks, trees, kiosk, pedestrians and Lagos danfo.
 - Player movement, keyboard controls, touch joystick, drag camera look and proximity interactions.
 - Enter/exit the danfo and basic vehicle driving/steering.
-- New character starts with ₦0; earn simulated wages through timed delivery shifts.
+- New character starts with ₦0; earn wages by travelling to job destinations and interacting to complete delivery, market-loading and street-cleaning jobs. Jobs expire if not completed in time.
 - Rent accrues each in-game day until the player builds a home; electricity bills accrue while relying on the NEPA grid.
-- Buy sand, cement and blocks for a starter house on the family plot; completing the material requirements ends rent payments.
+- Buy sand, cement and blocks for a starter house on the family plot; build foundation, walls and roof in separate material-consuming stages. Completing the house ends rent payments.
 - Refill cooking gas or save for a one-time solar installation to avoid grid electricity bills.
 - Cash, energy, hunger, thirst and time HUD with gradual needs depletion.
 - Neighbourhood kiosk shop: purchase a meal (₦300 in-game) or water (₦150 in-game) to restore needs; purchases use game cash only.
@@ -28,7 +28,7 @@ Serve the repository root with a static web server, then open `/game/`. Three.js
 - Mobile: left joystick moves; drag the scene to look; INTERACT and ENTER DANFO buttons.
 
 ## Important status
-This is a real playable foundation, not a completed open-world game. The world is a procedural blockout; the globe is a lightweight visual/navigation control, not yet a geographically accurate rendered Earth. Country destinations are catalogue/navigation placeholders until verified regional map packages exist. The vehicle system is an initial arcade handling loop, not production traffic simulation. No production collision mesh, advanced NPC AI, multiplayer, aircraft gameplay, final character rigs, real payments or advertising delivery is claimed. The current job is a timed starter delivery shift, and housing/utility costs are simulated game rules. Save data is local to the current browser/device and is not cloud-synchronised.
+This is a real playable foundation, not a completed open-world game. The world is a procedural blockout; the globe is a lightweight visual/navigation control, not yet a geographically accurate rendered Earth. Country destinations are catalogue/navigation placeholders until verified regional map packages exist. The vehicle system is an initial arcade handling loop, not production traffic simulation. No production collision mesh, advanced NPC AI, multiplayer, aircraft gameplay, final character rigs, real payments or advertising delivery is claimed. Jobs use local destination markers and deadlines; wages are paid only when the player reaches and interacts at the job destination. Housing/utility costs are simulated game rules. Save data is local to the current browser/device and is not cloud-synchronised.
 
 ## Next build sequence
 1. Browser smoke test on Android and desktop; fix errors and input issues.
