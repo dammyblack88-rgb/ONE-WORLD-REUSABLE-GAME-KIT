@@ -163,3 +163,10 @@ Implemented in `game/systems/lagos-osm-tile-visual.js`:
 Validation added in `game/tests/lagos-osm-tile-visual.test.js`. GitHub Actions run for the renderer commit passed. The subsequent test commit is still running at the time of this documentation update.
 
 Known limitations remain: road segments are currently independent ribbons without junction caps, lane markings, pavements, kerbs, drains, or intersection stitching; buildings are simple extrusions without detailed facade openings, balconies, compound walls, or asset dressing; tile ownership is centroid-based and no neighbour streaming/culling or collision/navigation integration exists. The current local projection is equirectangular and intended for a small pilot area, not a city-wide metric coordinate system. MultiPolygon support currently selects its first polygon component. A production import adapter, robust clipping/seam handling, UTM/local projection policy, and real-world validation against reference imagery are still required.
+
+
+## Road junction and pavement rendering increment (2026-12-08)
+
+The OSM tile renderer now adds lightweight pavement strips to both sides of each rendered road ribbon and creates small road-surface patches where different mapped road centre-lines intersect. Junction candidates are deduplicated, and bridge/tunnel/layer metadata is used to avoid joining grade-separated crossings. Endpoint intersections are included because OSM road ways often meet at shared nodes. Pavements are deliberately separate meshes and carry source-road metadata.
+
+This is a first geometry pass, not finished road engineering: pavement strips currently use segment quads and are not yet trimmed or miter-joined at corners and junctions; junction patches are circular approximations rather than lane-aware intersection polygons; crossings, kerbs, tactile paving, drains, markings and traffic control are not implemented. The renderer still needs visual review against an actual Maryland OSM extract and performance profiling on the target desktop and Android phone.
