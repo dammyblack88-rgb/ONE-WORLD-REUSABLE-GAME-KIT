@@ -20,3 +20,10 @@ jobs:
         run: npm test
       - name: Build offline-ready game
         run: npm run build
+      - name: Upload standalone game build
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-world-standalone-build
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
