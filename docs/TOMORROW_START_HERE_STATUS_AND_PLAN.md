@@ -245,3 +245,7 @@ The following systems were added after the original inventory above. Check the l
 - Walk back to the street; enter and drive the danfo; verify existing kiosk, jobs, plot, phone, globe and save controls still work.
 - Test portrait and landscape on Android. Check that the joystick, action buttons, phone, map and capture UI do not cover one another.
 - Capture before/after screenshots and note any visual glitches. No automated screenshot or physical-device validation has been completed yet.
+
+
+- Presentation polish: moved the ordinary SAVE/LOAD actions out of the persistent HUD and into the in-world phone panel. The persistent top HUD now keeps the phone, character and rotating world-map entry points rather than exposing every utility as a dashboard button.
+- Donor preview on the office PC (after safe backup): open PowerShell, run `cd C:\OneWorldGame-DonorKit`, then `npm install` and `npm run dev`. Open the local Vite URL printed in the terminal. Stop with Ctrl+C. This preview does not alter `C:\OneWorldGame`.
