@@ -14,7 +14,7 @@ export function createSanitationState({
   wasteLoad = 22
 } = {}) {
   const households = clamp(Math.floor(numberOr(householdCount, 8)), 1, 100);
-  return {
+  const state = {
     version: 1,
     day: 0,
     householdCount: households,
@@ -27,6 +27,8 @@ export function createSanitationState({
     sanitationRisk: 'low',
     lastEvents: []
   };
+  state.sanitationRisk = riskFor(state);
+  return state;
 }
 
 function assertState(state) {
