@@ -200,3 +200,12 @@ The following systems were added after the original inventory above. Check the l
 - Added `game/data/lagos-reference-places.js` with UNILAG/ Akoka reference points: university, main gate area, Senate Building area, Sports Centre area and Lagoon Front area. Coordinates are approximate reference seeds, not surveyed building footprints or verified routing. All entries are explicitly `reference-only`, not playable locations.
 - The next world-building phase must use open/licensed geospatial sources and attribution, then generate roads, parcels, building footprints, landmarks, transit stops and walkable interiors in small streamed chunks. Do not claim that this catalogue is a clone of Lagos or that UNILAG is playable yet.
 - Integration still pending: persist grid/housing state; connect NEPA events to street and interior lighting, appliances, generator audio and NPC reactions; link toilet/water access to needs and sanitation; build actual face-me-I-face-you compound geometry and interactions; connect UNILAG to a verified map package.
+
+
+## Deterministic Lagos compound layout milestone (2026-12-08)
+
+- Added `game/systems/lagos-compound-layout.js`, an engine-independent site-plan generator that turns the housing catalogue into deterministic metre-based placements for room blocks, private units, courtyards, toilets, bathrooms, water points, generator pads, waste points, optional frontage kiosks, perimeter drains, utility poles and a compound gate.
+- Supports face-me-I-face-you, tenement, room-and-parlour and bungalow layouts. Inputs are bounded; a seed makes the layout reproducible; household counts are clamped to a safe range.
+- Added `validateLagosCompoundLayout` and tests in `game/tests/lagos-compound-layout.test.js` for deterministic output, housing variants, bounds, required facilities and malformed data.
+- Important: this is a procedural placement/site-plan data layer only. It does not yet create Three.js meshes, textures, collision, road connections, NPC routines, functional plumbing/electricity or walkable building interiors. The current layout rules are generic archetypes, not surveyed real Lagos parcels. Renderer integration and visual/device QA remain separate milestones.
+- Next: add a Three.js adapter that consumes these placement records using shared geometry/materials and instancing, then connect generated compounds to real OSM parcel/road chunks without overwriting the original game's map pipeline.
