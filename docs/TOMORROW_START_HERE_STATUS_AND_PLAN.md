@@ -149,3 +149,11 @@ The following systems were added after the original inventory above. Check the l
 - `game/index.html` + `game/main.js`: phone controls export a full guest backup or restore one from a selected JSON file. Before import, the current device save and story slot are copied to a timestamped local safety key. Failed imports restore the prior values. No account or cloud service is required.
 - Important limitation: this is a manual file transfer between devices, not cloud sync or account recovery. The player must keep the exported file somewhere safe. Browser storage can still be cleared by the user or operating system; the export is the portable backup.
 - Device QA is still required, including Android file picker behavior on Samsung A06. CI passing does not prove the phone UI works.
+
+
+## Shared story replay viewer added (2026-12-08)
+
+- `game/systems/story-replay.js` now validates every imported choice against the authored chapter graph and confirms the final ending. A replay with impossible/out-of-order choices or a mismatched ending is rejected.
+- `game/tests/story-replay.test.js` covers valid paths, unavailable choices and ending mismatch.
+- `game/main.js` + `game/index.html` + `game/style.css` add an in-phone import and read-through viewer for another player's replay file. It displays the authored scene text and the choices in sequence; it does not overwrite the recipient's story or Living Sandbox.
+- This is a portable narrative replay viewer only. It does not reproduce another player's real-time movement, NPC simulation, combat or full gameplay world. There is no public story hosting, discovery feed, moderation or multiplayer service yet.
