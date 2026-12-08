@@ -22,3 +22,8 @@ test('guest backup rejects unknown formats and invalid saves', () => {
 test('guest backup rejects oversized input', () => {
   assert.throws(() => decodeGuestBackup(' '.repeat(160001)));
 });
+
+test('guest backup rejects story state whose choices do not match the chapter', () => {
+  const tampered = { ...story, sceneId: 'ending-earned', status: 'completed', choices: [{ sceneId: 'start', choiceId: 'made-up' }] };
+  assert.throws(() => createGuestBackup({ save, story: tampered }), /story save/i);
+});
