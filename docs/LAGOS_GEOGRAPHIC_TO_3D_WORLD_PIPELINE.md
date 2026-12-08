@@ -136,3 +136,9 @@ Do not label a district complete merely because its boundary polygon or place-na
 ## Current implementation truth
 
 The reusable repository already contains geography catalogues and a separate donor gameplay foundation. This document defines the next pipeline work; it does not mean that the complete Lagos OSM-to-photorealistic 3D conversion, licensed asset library, or original-game integration has been completed.
+
+## Implemented variation foundation (2026-12-08)
+
+The reusable kit now includes `game/systems/lagos-building-appearance.js` and automated tests. It deterministically infers a building category, facade palette, accent, roof type/material, window pattern, optional balcony/shopfront/roof tank/satellite dish/AC, condition, floors and estimated height from a stable source ID, OSM tags, neighbourhood and seed. Explicit OSM height and level tags take precedence. Every inferred property carries provenance and a confidence label; procedural appearance is never labelled surveyed truth.
+
+The procedural compound visual adapter now consumes this appearance system for its individual room facades, varying paint, roof, windows and selected wear/details, and exposes the generated appearance metadata for inspection. Its test checks that the rendered compound has multiple facade colours. This is a first variation foundation, not yet the full OSM-footprint city renderer: building extrusion from arbitrary mapped polygons, neighbourhood-wide architecture rules, high-quality licensed GLB facade assets and the complete Lagos street pipeline remain future work.
