@@ -9,9 +9,9 @@ Serve the repository root with a static web server, then open `/game/`. Three.js
 - Lightweight Three.js third-person street scene with procedural buildings, sidewalks, trees, kiosk, pedestrians and Lagos danfo.
 - Player movement, keyboard controls, touch joystick, drag camera look and proximity interactions.
 - Enter/exit the danfo and basic vehicle driving/steering.
-- Cash, energy and time HUD.
+- Cash, energy, hunger, thirst and time HUD with gradual needs depletion.\n- Neighbourhood kiosk shop: purchase a meal (₦300 in-game) or water (₦150 in-game) to restore needs; purchases use game cash only.
 - Local save/load buttons with periodic autosave to this browser's local storage.
-- Basic player collision against the kiosk and parked danfo, plus street boundary limits.
+- Basic player collision against the kiosk and parked danfo, plus street boundary limits.\n- Kiosk proximity interaction opens a mobile-friendly in-game supply shop.
 - Lightweight ambient pedestrian movement to make the street feel inhabited.
 - World navigation panel with rotating globe treatment, country selection and Nigeria's 36 states plus FCT destination list.
 - Mobile-responsive interface, capped pixel ratio and disabled shadows for low-end hardware.
