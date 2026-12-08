@@ -77,7 +77,7 @@ game/tests/sanitation-system.test.js covers deterioration, improvement, flooding
 
 ### Current limitations
 
-This is a gameplay model, not a public-health prediction or civil-engineering model. Values are abstract game indicators. It does not diagnose disease, model pathogens, or claim real flood forecasts. It is not yet connected to the player needs system, NPC schedules, property ownership, runtime UI, save migration, audio, actual plumbing meshes or the original game's map. Those integrations require a separate reviewed milestone and tests.
+This is a gameplay model, not a public-health prediction or civil-engineering model. Values are abstract game indicators. It does not diagnose disease, model pathogens, or claim real flood forecasts. The donor runtime now exposes sanitation status and five paid maintenance actions inside the in-world phone, advances the simulation on each in-game day, and stores the state in the local sandbox save. New compounds start with a broken-and-dirty shared facility, low water reserve, partly blocked drainage and overdue waste. It is still not connected to NPC schedules, player health/needs, property ownership, real plumbing meshes, animated maintenance workers, weather simulation or the original game's map. Physical desktop and Samsung A06 QA remain outstanding.
 
 ## 7. Respectful representation
 
