@@ -9,13 +9,14 @@
 <div id="world"></div>
 <header class="hud">
  <div class="brand"><b>ONE WORLD</b><small id="district">LAGOS · MAINLAND</small></div>
- <div class="meters"><span>₦ <b id="cash">2,500</b></span><span>ENERGY <b id="energy">100%</b></span><span>TIME <b id="time">08:00</b></span></div>
+ <div class="meters"><span>₦ <b id="cash">2,500</b></span><span>ENERGY <b id="energy">100%</b></span><span>FOOD <b id="hunger">82%</b></span><span>WATER <b id="thirst">76%</b></span><span>TIME <b id="time">08:00</b></span></div>
  <div class="hud-actions"><button id="save-game" class="world-button">SAVE</button><button id="load-game" class="world-button">LOAD</button><button id="world-button" class="world-button" aria-label="Open world map">🌍 <span>WORLD</span></button></div>
 </header>
 <div class="mission" id="mission">Explore the street. Find the yellow danfo.</div>
 <div class="touch-controls"><div id="joystick" class="joystick"><i></i></div><div class="actions"><button id="interact">INTERACT</button><button id="vehicle">ENTER DANFO</button></div></div>
 <div class="desktop-help">WASD / arrows: move · drag: look · E: interact · F: enter/exit danfo · Shift: run · M: world</div>
 <div id="toast" role="status"></div>
+<section id="shop-panel" class="shop-panel" aria-hidden="true" aria-labelledby="shop-title"><div class="shop-card"><div class="shop-head"><div><small>NEIGHBOURHOOD MARKET</small><h2 id="shop-title">What do you need?</h2></div><button id="close-shop" aria-label="Close shop">✕</button></div><p>Buy supplies with your in-game cash. No real-money payments.</p><div class="shop-offers"><button id="buy-food"><b>🍲 Buy a meal</b><span>Restore 35 food · ₦300</span></button><button id="buy-water"><b>💧 Buy water</b><span>Restore 30 water · ₦150</span></button></div></div></section>
 <section id="world-panel" class="world-panel" aria-hidden="true">
  <div class="world-head"><div><small>ONE PLANET · MANY LIVES</small><h1>Explore the world</h1></div><button id="close-world" aria-label="Close world map">✕</button></div>
  <div class="world-content">
