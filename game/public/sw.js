@@ -1,5 +1,5 @@
 const CACHE = 'one-world-shell-v1';
-const SHELL = ['./', './index.html', './style.css', './manifest.webmanifest'];
+const SHELL = ['./', './index.html', './style.css', './manifest.webmanifest', './one-world-icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
