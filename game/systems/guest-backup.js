@@ -1,3 +1,4 @@
+import { validateStoryState } from './story-mode.js';
 const APP = 'ONE_WORLD_GUEST_BACKUP';
 const VERSION = 1;
 const MAX_BYTES = 160000;
@@ -20,9 +21,8 @@ function validSave(save) {
 
 function validStory(story) {
   if (story === null || story === undefined) return true;
-  return !!story && typeof story === 'object' && !Array.isArray(story)
-    && story.version === 1 && typeof story.chapterId === 'string'
-    && Array.isArray(story.choices) && story.choices.length <= 80;
+  try { validateStoryState(story); return true; }
+  catch { return false; }
 }
 
 export function createGuestBackup({ save, story = null, createdAt = new Date().toISOString() } = {}) {
