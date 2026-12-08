@@ -26,7 +26,7 @@ Write-Host "Measuring original project..." -ForegroundColor Yellow
 $files = Get-ChildItem -LiteralPath $source -File -Recurse -Force -ErrorAction Stop
 $sourceBytes = ($files | Measure-Object -Property Length -Sum).Sum
 $sourceCount = $files.Count
-$drive = [System.IO.DriveInfo]::new("C")
+$drive = [System.IO.DriveInfo]::new("C:\")
 $requiredBytes = [int64]($sourceBytes * 1.15) + 536870912
 if ($drive.AvailableFreeSpace -lt $requiredBytes) {
   throw ("Not enough free C: space for a safe full backup. Need about {0:N2} GB; available {1:N2} GB." -f ($requiredBytes/1GB), ($drive.AvailableFreeSpace/1GB))
