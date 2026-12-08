@@ -1,0 +1,138 @@
+# ONE WORLD — Lagos Geographic-to-3D World Pipeline
+
+Status: production specification and integration contract. This document does not claim that photorealistic Lagos generation is already implemented.
+
+## Visual target
+
+Use the supplied Lagos street reference as the quality direction: recognisable Nigerian street proportions, continuous real road alignments, believable building massing, varied facades and roofs, Lagos transport, shopfronts, utility infrastructure, street furniture, vegetation, construction activity and everyday street life.
+
+The target is a grounded, playable Lagos environment—not a generic city kit with Lagos labels pasted onto it.
+
+## Non-negotiable geographic rules
+
+1. Use OpenStreetMap (OSM) geometry and tags as the geographic base, subject to ODbL attribution and share-alike obligations where applicable.
+2. Preserve source OSM element type and ID (node, way, relation) and source version/timestamp where available. Store the source dataset date and extraction bounds in every build manifest.
+3. Never move a mapped road or building simply to make a scene look attractive. Any artistic adjustment must be an explicit, documented presentation layer and must not overwrite source geometry.
+4. Distinguish mapped facts from inferred details. Building height, roof style, facade, use and condition must carry provenance such as osm-tag, surveyed, licensed-reference, or procedural-inference.
+5. Do not claim that OSM alone supplies exact building appearance. Where a building lacks height or architectural tags, use a clearly marked procedural estimate until supported by licensed reference material.
+6. Do not scrape Google Maps/Earth imagery, tiles, 3D buildings or proprietary map data. Use only sources whose terms permit the intended processing and distribution.
+7. Retain OSM attribution in the game credits and relevant map/data information screens. Keep a per-source licence and attribution register for every external asset and dataset.
+
+## Pipeline stages
+
+### A. Source acquisition
+
+- Acquire regional OSM extracts for the selected Lagos pilot area; support resumable updates rather than repeatedly downloading the whole planet.
+- Keep raw source extracts immutable in a dated source cache.
+- Record source URL/provider, retrieval timestamp, geographic bounds, licence, checksum and attribution text.
+- Allow optional licensed survey/reference datasets to be registered independently. Never silently mix them into OSM provenance.
+
+### B. Geographic normalisation
+
+- Validate and repair geometry without changing source records.
+- Transform longitude/latitude into a local metric projected coordinate system appropriate for Lagos (normally UTM zone 31N; validate each extraction extent).
+- Retain original WGS84 coordinates alongside projected coordinates.
+- Resolve OSM relations and multipolygon building footprints; handle holes, courtyards, invalid rings and duplicated ways.
+- Build a road graph from road centre-lines, preserving road class, name, oneway, lanes, surface, bridge, tunnel and access tags when present.
+- Preserve real road junctions and connectivity. Do not invent road links to hide missing source data.
+
+### C. Stable world tiling
+
+- Partition the pilot into deterministic metric tiles (initial default 250 m; configurable after profiling).
+- Use stable tile IDs derived from projected grid coordinates, not array order.
+- Assign each source feature to intersecting tiles with a deterministic ownership rule to prevent duplicate meshes at tile boundaries.
+- Keep shared road edges and building footprints seamless across neighbouring tiles.
+- Generate a manifest with tile bounds, source date, feature counts, warnings, checksums and build version.
+- Support incremental rebuilds: changed source features invalidate only affected tiles and their immediate dependencies.
+
+### D. Roads and public realm
+
+- Generate road surfaces from actual centre-lines and available width/lane tags; where width is absent, use documented class-based estimates.
+- Build junctions, kerbs, sidewalks/footpaths, crossings, medians and drainage only where supported by source tags or explicitly labelled procedural rules.
+- Preserve named roads and street labels from source data.
+- Add Lagos-specific props as a separate authored layer: danfo stops, bus shelters, kiosks, market stalls, utility poles, overhead wires, streetlights, drains, signage and roadside activity.
+- Props must not obstruct the mapped drivable corridor or critical pedestrian access.
+
+### E. Buildings and architectural variation
+
+For each mapped building footprint:
+- Preserve the footprint and source OSM ID.
+- Read available building, building:levels, height, roof:shape, roof:levels, roof:material, building:material, addr:*, name and relevant use tags.
+- Prefer explicit measured height; otherwise derive a documented level-based estimate; otherwise use a low-confidence building-type prior.
+- Generate a building mass that follows the footprint, including courtyards and holes.
+- Use a deterministic architectural style assignment based on neighbourhood context and available tags, not random per rebuild.
+- Add facade modules, balconies, window/door patterns, roof parapets, roof tanks, gates, perimeter walls and shopfronts as appropriate.
+- Vary residential, mixed-use, commercial, industrial, institutional and religious structures only where source tags or local reference evidence support the classification.
+- Never imply a procedural facade is a surveyed photograph of the actual building.
+
+### F. Lagos asset and life layer
+
+Create modular, licence-tracked asset families for:
+- Compound houses, face-me-I-face-you blocks, tenements, room-and-parlour houses and bungalows.
+- Shops, kiosks, markets, workshops, filling stations and commercial frontages.
+- Danfo buses, BRT-style buses, keke, motorcycles, cars, trucks and construction vehicles.
+- Water tanks, boreholes, generators, AC units, satellite dishes, laundry, bins, drains and utility equipment.
+- Roadside signs, billboards, traffic lights, streetlights, poles and overhead cables.
+- Pedestrians, vendors, conductors, drivers, customers and construction workers.
+
+Use authored or properly licensed GLB assets. Record asset author, source URL, exact licence, attribution, modification status, texture dependencies and redistribution permissions. “Free download” is not proof of commercial redistribution rights.
+
+### G. Rendering and performance
+
+- Target low-end integrated graphics and Android first; desktop quality may scale upward.
+- Use instancing for repeated props, shared materials, texture atlases, LODs, frustum/occlusion culling and chunk streaming.
+- Prefer baked lighting and lightweight materials; shadows and expensive effects are optional quality tiers.
+- Avoid loading the entire city at once. Stream tiles around the player and release distant tile resources.
+- Keep collision geometry separate and simpler than render geometry.
+- Define measurable budgets per active tile for draw calls, triangles, texture memory, GLB bytes and CPU build time. Record actual profiling results before raising budgets.
+- Ensure a missing optional asset never prevents the tile or game from loading.
+
+## Data contract
+
+Each generated feature should retain:
+- source: provider, dataset date, element type, element ID, source version and licence.
+- geometry: source WGS84 geometry plus normalised local geometry reference.
+- properties: original relevant source tags, without silently rewriting them.
+- inference: generated values, method, confidence and rule/version.
+- render: asset/style key, LOD references and material family.
+- tile: stable tile ID and neighbouring tile dependencies.
+
+Each tile manifest should include schema version, world/build version, projection, geographic bounds, source manifests, feature counts by type, warnings, generated asset references and checksums.
+
+## Quality gates
+
+A Lagos tile is not considered production-ready until:
+1. Road geometry aligns with the source within a documented tolerance.
+2. Building footprints preserve source geometry and do not overlap due to triangulation errors.
+3. Road graph connectivity and one-way direction are validated.
+4. Tile boundaries join without visible cracks or duplicate geometry.
+5. Names and source attribution survive export.
+6. Inferred building heights and categories are clearly identified in metadata.
+7. The tile loads and unloads without leaks or save corruption.
+8. Performance is measured on the target low-end desktop and representative Android device.
+9. Human review compares the result against permitted ground-reference material for the same location.
+
+## Pilot order
+
+Build and validate one compact, connected mainland pilot before expanding:
+1. Maryland and its connected road network.
+2. Adjacent Ikeja/Ojota corridors as source coverage permits.
+3. Continuous mainland corridors and their bridges/approaches.
+4. Lagos Island, Victoria Island, Ikoyi and Lekki connections.
+5. Expand to the remaining Lagos area only after the pilot passes the quality gates.
+
+Do not label a district complete merely because its boundary polygon or place-name record exists. Completion means roads, building footprints, tile continuity, attribution, rendering and gameplay checks have passed.
+
+## Integration with the existing ONE WORLD game
+
+- This pipeline remains in the reusable kit until the original project is backed up and inspected.
+- Do not replace the original map generator, scene, saves, controls or asset paths.
+- First produce an adapter that maps generated tile manifests into the existing game's world/chunk interface.
+- Keep the current OSM generator available until the new adapter has passed side-by-side comparisons.
+- Import one pilot tile behind a feature flag; test collision, player movement, vehicle navigation, save/load and mobile performance.
+- Preserve a rollback path and never migrate user saves as part of a map-rendering change.
+- Respect the repository's existing mandatory integration lock and obtain explicit user approval before modifying the original project.
+
+## Current implementation truth
+
+The reusable repository already contains geography catalogues and a separate donor gameplay foundation. This document defines the next pipeline work; it does not mean that the complete Lagos OSM-to-photorealistic 3D conversion, licensed asset library, or original-game integration has been completed.
