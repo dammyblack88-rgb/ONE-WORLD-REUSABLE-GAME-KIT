@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGuestBackup, encodeGuestBackup, decodeGuestBackup } from '../systems/guest-backup.js';
+import { createStoryState, chooseStoryOption } from '../systems/story-mode.js';
 
 const save = { version: 1, player: { x: 1, z: 2 }, bus: { x: 3, z: 4 }, cash: 500 };
-const story = { version: 1, chapterId: 'lagos-first-call', choices: [] };
+const story = (() => { let state = createStoryState(); state = chooseStoryOption(state, 'meet-owner').state; state = chooseStoryOption(state, 'take-trial').state; return state; })();
 
 test('guest backup round-trips sandbox and separate story progress', () => {
   const encoded = encodeGuestBackup({ save, story, createdAt: '2026-12-08T00:00:00.000Z' });
