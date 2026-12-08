@@ -49,7 +49,7 @@ function segmentIntersection(a, b, c, d) {
   const qx = c.x - a.x, qz = c.z - a.z;
   const t = (qx * sz - qz * sx) / denominator;
   const u = (qx * rz - qz * rx) / denominator;
-  if (t < 0.001 || t > 0.999 || u < 0.001 || u > 0.999) return null;
+  if (t < -1e-6 || t > 1 + 1e-6 || u < -1e-6 || u > 1 + 1e-6) return null;
   return { x: a.x + t * rx, z: a.z + t * rz };
 }
 
@@ -170,7 +170,7 @@ function createJunctionGeometry(x, z, radius, y, sides = 12) {
   if (includeRoads) {
     const candidates = [];
     for (const road of tile.roads) {
-      if (road.bridge === true || road.tunnel === true || Number(road.layer || 0) !== 0) continue;
+      if (road.bridge === true || road.bridge === 'yes' || road.tunnel === true || road.tunnel === 'yes' || Number(road.layer || 0) !== 0) continue;
       const pts = (road.points || []).filter(p => p && Number.isFinite(p.x) && Number.isFinite(p.z));
       if (pts.length < 2) continue;
       const width = Number(road.width);
