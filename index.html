@@ -1,35 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONE WORLD · Nigeria World Builder</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONE WORLD · Global World Builder</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,Segoe UI,Arial,sans-serif;background:#101114;color:#f4f4f5}
 body{margin:0;background:radial-gradient(ellipse at 15% 0%,#292017 0,transparent 38%),#101114}
-main{max-width:1000px;margin:auto;padding:32px 20px 64px}
-header{border-bottom:1px solid #38383d;padding-bottom:22px;margin-bottom:24px}
+main{max-width:1050px;margin:auto;padding:32px 20px 64px}header{border-bottom:1px solid #38383d;padding-bottom:22px;margin-bottom:24px}
 .eyebrow{color:#e7a35b;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700}
 h1{font-size:clamp(30px,6vw,48px);margin:10px 0}p{color:#c4c4ca;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:#191a1f;border:1px solid #35363d;border-radius:14px;padding:18px}
-h2{font-size:17px;margin:0 0 10px}.muted{color:#9b9ca5;font-size:13px}
-code{background:#292a31;padding:3px 6px;border-radius:5px;color:#ffd49c}
-a{color:#ffc27d}button{border:0;border-radius:8px;padding:10px 13px;background:#d58a3d;color:#17120d;font-weight:700;cursor:pointer}
-#states{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:14px}
-.state{background:#22232a;border:1px solid #393a42;border-radius:8px;padding:9px;font-size:13px}
-.pill{font-size:11px;color:#ffc27d;border:1px solid #79552f;border-radius:99px;padding:3px 8px}
-.warning{border-color:#74512e;background:#211b15}
-footer{margin-top:24px;color:#888;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#191a1f;border:1px solid #35363d;border-radius:14px;padding:18px}
+h2{font-size:17px;margin:0 0 10px}.muted{color:#9b9ca5;font-size:13px}code{background:#292a31;padding:3px 6px;border-radius:5px;color:#ffd49c}
+a{color:#ffc27d}.pill{font-size:11px;color:#ffc27d;border:1px solid #79552f;border-radius:99px;padding:3px 8px}
+.warning{border-color:#74512e;background:#211b15}footer{margin-top:24px;color:#888;font-size:12px}
 </style></head><body><main>
-<header><div class="eyebrow">SimeonJr Studios · Local workspace</div><h1>ONE WORLD<br>Nigeria World Builder</h1><p>Build the geographic foundation for all 36 states and FCT. This workspace runs separately from the playable game. Build and test locally first; integration stays locked until the Lagos quality gate is passed.</p><span class="pill">37 states / territory units</span></header>
+<header><div class="eyebrow">SimeonJr Studios · Local workspace</div><h1>ONE WORLD<br>Global World Builder</h1>
+<p>One geographic foundation for countries, administrative regions, cities, towns and villages worldwide. Build region-by-region; the playable game remains separate until the Nigeria/Lagos quality gate is passed.</p>
+<span class="pill">Global country catalog · ADM0–ADM5 where available</span></header>
 <section class="grid">
-<div class="card"><h2>01 · Download boundaries</h2><p>Get the open Nigeria ADM1 boundary layer and validate all 37 units.</p><p><code>py -3 tools/build_nigeria.py --boundaries-only</code></p></div>
-<div class="card"><h2>02 · Build Lagos data</h2><p>Fetch OpenStreetMap features for Lagos first.</p><p><code>py -3 tools/build_nigeria.py --state Lagos</code></p></div>
-<div class="card"><h2>03 · Build nationwide</h2><p>Fetch all state extracts. Public services may throttle large jobs; rerun to resume.</p><p><code>py -3 tools/build_nigeria.py --all-osm</code></p></div>
-<div class="card warning"><h2>Integration is locked</h2><p>Do not merge into the existing game until Maryland, Third Mainland Bridge, Lagos Island, Victoria Island, Ikoyi and Lekki are complete, connected and play-tested.</p></div>
+<div class="card"><h2>01 · Global catalog</h2><p>Fetch worldwide country/territory records and administrative-level availability.</p><p><code>py -3 tools/build_global.py --catalog</code></p></div>
+<div class="card"><h2>02 · Country boundaries</h2><p>Download one country by ISO-3 code; example Nigeria.</p><p><code>py -3 tools/build_global.py --country NGA --levels ADM0 ADM1 ADM2</code></p></div>
+<div class="card"><h2>03 · Cities and settlements</h2><p>Import GeoNames populated places for one country.</p><p><code>py -3 tools/build_global.py --places-country NGA</code></p></div>
+<div class="card warning"><h2>04 · Integration is locked</h2><p>No changes to the existing game until all 36 states + FCT, Lagos mainland, Third Mainland Bridge approaches and island districts are complete, connected, tested and user-approved.</p></div>
 </section>
-<section class="card" style="margin-top:16px"><h2>All 36 states + FCT Abuja</h2><p class="muted">The manifest is included in this repository. Boundary download/validation creates the local state index.</p><div id="states">Loading manifest…</div></section>
-<section class="card" style="margin-top:16px"><h2>Source rules</h2><p>Use OSM and properly licensed open data for downloadable game geometry. Keep OSM attribution and ODbL obligations. Google Maps/Earth may be used for permitted visual reference, but do not scrape or trace restricted imagery into offline assets.</p><p><a href="LOCAL_SETUP.md">Local setup guide</a> · <a href="COPILOT_HANDOFF.md">Copilot handoff and integration gate</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OSM attribution</a></p></section>
+<section class="card" style="margin-top:16px"><h2>Nigeria first · then the world</h2><p class="muted">The existing 36-state + FCT manifest remains available below. Global country and admin-level availability is generated locally by the global catalog command.</p><div id="states">Loading Nigeria manifest…</div></section>
+<section class="card" style="margin-top:16px"><h2>Sources and attribution</h2><p>geoBoundaries for administrative boundaries, GeoNames for populated places, and OpenStreetMap for detailed regional map features. Every dataset must retain its own license and attribution. Google Maps/Earth are not downloadable geometry sources.</p><p><a href="LOCAL_SETUP.md">Local setup</a> · <a href="GLOBAL_BUILDER.md">Global builder guide</a> · <a href="COPILOT_HANDOFF.md">Copilot handoff and hard integration gate</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OSM attribution</a></p></section>
 <footer>ONE WORLD · Build once. Connect everything. Expand forever.</footer>
 </main><script>
 fetch('data/nigeria/states.json').then(r=>r.json()).then(d=>{
- document.getElementById('states').innerHTML=d.units.map(s=>'<div class="state">'+s.name+'<div class="muted">'+s.capital+' · '+s.region+'</div></div>').join('');
+ document.getElementById('states').innerHTML=d.units.map(s=>'<div style="display:inline-block;background:#22232a;border:1px solid #393a42;border-radius:8px;padding:9px;margin:4px;font-size:13px">'+s.name+' <span style="color:#9b9ca5">· '+s.capital+'</span></div>').join('');
 }).catch(()=>{document.getElementById('states').textContent='Open this page through run-local.bat so the manifest can load.'});
 </script></body></html>
