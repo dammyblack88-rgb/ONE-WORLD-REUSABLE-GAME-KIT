@@ -98,6 +98,26 @@ export function createLagosCompoundVisual(layout, { x = -24, z = -68 } = {}) {
       default: break;
     }
   }
+  // Everyday compound details: elevated water storage, laundry line, seating and planting.
+  const tankX=-width*.28, tankZ=-depth*.34;
+  add(1.65,1.65,1.65,mats.water,tankX,3.1,tankZ);
+  add(2.0,.16,2.0,mats.metal,tankX,2.2,tankZ);
+  for (const dx of [-.75,.75]) add(.12,2.15,.12,mats.metal,tankX+dx,1.15,tankZ);
+  // Laundry poles and hanging fabric strips are simple low-cost geometry.
+  const lineZ=depth*.12;
+  for (const dx of [-4.2,4.2]) add(.12,2.5,.12,mats.door,dx,1.25,lineZ);
+  add(8.5,.045,.045,mats.metal,0,2.4,lineZ);
+  const clothMats=[mats.wallAlt,mats.glass,mats.green,mats.roof];
+  for(let i=0;i<5;i++) add(.72,1.0,.06,clothMats[i%clothMats.length],-3.2+i*1.55,1.78,lineZ+.02);
+  // A shared seating corner and plant pots give the courtyard a lived-in scale.
+  for(const px of [-2.6,-1.5]) {
+    add(.42,.5,.42,mats.roof,px,.25,depth*.04);
+    add(.42,.08,.42,mats.concrete,px,.54,depth*.04);
+  }
+  for(const px of [-width*.34,width*.34]) {
+    add(.65,.42,.65,mats.roof,px,.21,-depth*.38);
+    add(.5,.55,.5,mats.green,px,.66,-depth*.38);
+  }
   for (const item of layout.infrastructure) {
     if (item.kind==='open-drain-segment') add(item.width,.22,item.depth,mats.metal,item.x,-.015,item.z);
     if (item.kind==='utility-pole') {
