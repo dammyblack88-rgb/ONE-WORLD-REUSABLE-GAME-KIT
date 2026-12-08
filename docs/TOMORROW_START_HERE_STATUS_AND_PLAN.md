@@ -140,3 +140,12 @@ The following systems were added after the original inventory above. Check the l
 - Achievements are local-save achievements only; no server verification, cross-device sync, leaderboards or payout programme.
 - The globe is now an actual 3D rotating sphere but country selection is still the existing catalogue UI; no real country boundary data, city-level globe picking, satellite imagery or travel streaming is connected yet.
 - Story UI currently uses simple buttons in a phone panel; it still needs authored cinematic presentation, audio and integration into the main game's interaction language.
+
+
+## Guest save portability added (2026-12-08)
+
+- `game/systems/guest-backup.js`: versioned JSON backup envelope for the local Living Sandbox save and separate optional story slot. It validates the save shape, caps file size, and rejects unknown formats.
+- `game/tests/guest-backup.test.js`: round-trip, invalid format/save and oversized-file tests.
+- `game/index.html` + `game/main.js`: phone controls export a full guest backup or restore one from a selected JSON file. Before import, the current device save and story slot are copied to a timestamped local safety key. Failed imports restore the prior values. No account or cloud service is required.
+- Important limitation: this is a manual file transfer between devices, not cloud sync or account recovery. The player must keep the exported file somewhere safe. Browser storage can still be cleared by the user or operating system; the export is the portable backup.
+- Device QA is still required, including Android file picker behavior on Samsung A06. CI passing does not prove the phone UI works.
