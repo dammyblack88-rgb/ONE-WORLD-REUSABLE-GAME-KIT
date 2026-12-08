@@ -48,14 +48,39 @@ export function createLagosOsmTileVisual(tile, { y = 0, roadY = 0.025, includeRo
     const pts = road.points;
     const half = Math.max(1.25, Number(road.width) / 2);
     if (!Array.isArray(pts) || pts.length < 2) continue;
+    // One continuous ribbon per way: shared cross-sections prevent gaps at bends.
+    const clean = pts.filter((p, i) => p && Number.isFinite(p.x) && Number.isFinite(p.z) &&
+      (i === 0 || Math.hypot(p.x - pts[i - 1].x, p.z - pts[i - 1].z) >= 0.05));
+    if (clean.length < 2) continue;
+    const segments = [];
+    for (let i = 0; i < clean.length - 1; i++) {
+      const dx = clean[i + 1].x - clean[i].x, dz = clean[i + 1].z - clean[i].z;
+      const len = Math.hypot(dx, dz);
+      segments.push({ x: -dz / len, z: dx / len });
+    }
     const positions = [], indices = [];
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i], b = pts[i + 1];
-      const dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz);
-      if (len < 0.05) continue;
-      const nx = -dz / len * half, nz = dx / len * half;
-      const base = positions.length / 3;
-      positions.push(a.x + nx, roadY, a.z + nz, a.x - nx, roadY, a.z - nz, b.x + nx, roadY, b.z + nz, b.x - nx, roadY, b.z - nz);
+    for (let i = 0; i < clean.length; i++) {
+      let nx, nz;
+      if (i === 0) ({ x: nx, z: nz } = segments[0]);
+      else if (i === clean.length - 1) ({ x: nx, z: nz } = segments[segments.length - 1]);
+      else {
+        const before = segments[i - 1], after = segments[i];
+        let mx = before.x + after.x, mz = before.z + after.z;
+        const ml = Math.hypot(mx, mz);
+        if (ml < 1e-5) { mx = after.x; mz = after.z; }
+        else { mx /= ml; mz /= ml; }
+        const denom = Math.max(0.35, Math.abs(mx * after.x + mz * after.z));
+        const scale = Math.min(half / denom, half * 2.5);
+        nx = mx * scale / half; nz = mz * scale / half;
+        positions.push(clean[i].x + nx * half, roadY, clean[i].z + nz * half,
+          clean[i].x - nx * half, roadY, clean[i].z - nz * half);
+        continue;
+      }
+      positions.push(clean[i].x + nx * half, roadY, clean[i].z + nz * half,
+        clean[i].x - nx * half, roadY, clean[i].z - nz * half);
+    }
+    for (let i = 0; i < clean.length - 1; i++) {
+      const base = i * 2;
       indices.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
     }
     if (!indices.length) continue;
@@ -66,7 +91,7 @@ export function createLagosOsmTileVisual(tile, { y = 0, roadY = 0.025, includeRo
     const surface = road.surface === 'gravel' || road.surface === 'unpaved' ? '#8d806c' : '#454747';
     const mesh = new THREE.Mesh(geometry, material('road:' + surface, surface, THREE.DoubleSide));
     mesh.name = 'osm-road:' + road.id;
-    mesh.userData = { sourceId: road.sourceId, name: road.name, highway: road.highway, width: road.width, widthProvenance: road.widthProvenance };
+    mesh.userData = { sourceId: road.sourceId, name: road.name, highway: road.highway, width: road.width, widthProvenance: road.widthProvenance, joinedCorners: true };
     root.add(mesh);
   }
   root.userData.dispose = () => {
