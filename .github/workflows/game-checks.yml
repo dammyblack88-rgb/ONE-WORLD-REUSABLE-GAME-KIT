@@ -1,0 +1,18 @@
+name: ONE WORLD game checks
+on:
+  push:
+    branches: [factory-foundation]
+  pull_request:
+    branches: [factory-foundation]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check game JavaScript syntax
+        run: node --check game/main.js
+      - name: Run repository tests
+        run: npm test
