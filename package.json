@@ -1,1 +1,19 @@
-{"name":"one-world-reusable-game-kit","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test"},"license":"MIT"}
+{
+  "name": "one-world-reusable-game-kit",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.js --host 0.0.0.0",
+    "build": "vite build --config vite.config.js",
+    "preview": "vite preview --config vite.config.js --host 0.0.0.0",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.7"
+  },
+  "license": "MIT"
+}
