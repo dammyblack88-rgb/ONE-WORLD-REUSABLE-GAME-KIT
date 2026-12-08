@@ -53,3 +53,22 @@ export function chooseStoryOption(state, choiceId) {
   const nextState = { ...state, sceneId: choice.next, choices: [...state.choices, { sceneId: state.sceneId, choiceId }], status: nextScene.ending ? 'completed' : 'active' };
   return { state: nextState, scene: nextScene, completed: nextState.status === 'completed' };
 }
+
+export function validateStoryState(state) {
+  if (!state || state.version !== 1 || typeof state.chapterId !== 'string'
+    || typeof state.sceneId !== 'string' || !Array.isArray(state.choices)
+    || state.choices.length > 80 || !['active', 'completed'].includes(state.status)) {
+    throw new Error('Invalid story save state.');
+  }
+  let replay = createStoryState(state.chapterId);
+  for (const item of state.choices) {
+    if (!item || item.sceneId !== replay.sceneId || typeof item.choiceId !== 'string') {
+      throw new Error('Story save contains an out-of-order choice.');
+    }
+    replay = chooseStoryOption(replay, item.choiceId).state;
+  }
+  if (replay.sceneId !== state.sceneId || replay.status !== state.status) {
+    throw new Error('Story save does not match its recorded choices.');
+  }
+  return Object.freeze({ ...replay, choices: replay.choices.map(item => Object.freeze({ ...item })) });
+}
