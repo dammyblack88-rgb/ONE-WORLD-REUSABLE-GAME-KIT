@@ -3,6 +3,11 @@ data/nigeria/boundaries/*.geojson
 data/nigeria/boundaries/source-metadata.json
 data/nigeria/boundaries/state-index.json
 data/nigeria/osm/raw/*.json
+data/world/catalog/*.json
+data/world/boundaries/**/*.geojson
+data/world/boundaries/**/*source-metadata.json
+data/world/boundaries/**/build-report.json
+data/world/places/*.geojson
 __pycache__/
 *.pyc
 .DS_Store
