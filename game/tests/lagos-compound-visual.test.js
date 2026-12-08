@@ -14,6 +14,10 @@ test('compound visual creates a Three.js group with rendered meshes', () => {
   let meshes = 0;
   visual.traverse(node => { if (node.isMesh) meshes++; });
   assert.ok(meshes >= 30, 'compound should contain visible building and utility meshes');
+  const namedMeshes = new Set();
+  visual.traverse(node => { if (node.isMesh) namedMeshes.add(node.name); });
+  assert.ok(namedMeshes.has('broken-shared-toilet-door'));
+  assert.ok(namedMeshes.has('shared-toilet-dirty-water'));
   assert.equal(visual.userData.layout, layout);
   visual.userData.dispose();
 });
