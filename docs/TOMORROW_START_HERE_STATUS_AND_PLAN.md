@@ -189,3 +189,14 @@ The following systems were added after the original inventory above. Check the l
 - Added `game/tests/power-system.test.js` covering installation, duplicate installs, daytime solar, battery outage bridging, exhausted batteries, generator fuel consumption/refuelling and invalid inputs.
 - Important: this is a tested simulation module, not yet connected to the playable UI, save format, appliance loads, electrical wiring or the existing solar button. Do not claim a functioning in-game generator/battery system until those integrations and device tests are completed.
 - Next integration step: inspect and adapt the donor's existing rent/solar/gas save fields; migrate without losing old saves; then add contextual property/phone controls for installation, refuelling and household load priorities.
+
+
+## Lagos household life and UNILAG reference milestone (2026-12-08)
+
+- Added `game/systems/neighborhood-grid.js`: deterministic NEPA outage, restoration and voltage-flicker events; outage reactions; delayed automatic generator start; delayed generator shutdown when public power returns; manual/automatic generator mode. Text reactions include compound/neighbour chatter, including a neighbour calling out that NEPA has restored power. This is a simulation module, not yet connected to the runtime, NPC voice/audio, street lights or power assets.
+- Added `game/tests/neighborhood-grid.test.js` for outage, restoration, delayed switching, flicker and manual mode.
+- Added `game/systems/lagos-housing.js`: face-me-I-face-you, room-and-parlour, bungalow and tenement profiles; shared courtyard/facilities; shared outdoor flush toilets and pit latrines; private toilet variants; queue and cleanliness state.
+- Added `game/tests/lagos-housing.test.js` for housing profiles and shared sanitation.
+- Added `game/data/lagos-reference-places.js` with UNILAG/ Akoka reference points: university, main gate area, Senate Building area, Sports Centre area and Lagoon Front area. Coordinates are approximate reference seeds, not surveyed building footprints or verified routing. All entries are explicitly `reference-only`, not playable locations.
+- The next world-building phase must use open/licensed geospatial sources and attribution, then generate roads, parcels, building footprints, landmarks, transit stops and walkable interiors in small streamed chunks. Do not claim that this catalogue is a clone of Lagos or that UNILAG is playable yet.
+- Integration still pending: persist grid/housing state; connect NEPA events to street and interior lighting, appliances, generator audio and NPC reactions; link toilet/water access to needs and sanitation; build actual face-me-I-face-you compound geometry and interactions; connect UNILAG to a verified map package.
