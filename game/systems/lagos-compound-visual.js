@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { inferLagosBuildingAppearance } from './lagos-building-appearance.js';
 
 /** Build a lightweight, walkable-looking Three.js visual from a compound site plan.
  * Uses shared geometries/materials and no shadows or post-processing.
@@ -53,15 +54,33 @@ export function createLagosCompoundVisual(layout, { x = -24, z = -68 } = {}) {
   add(gateGap,.12,.12,mats.metal,0,1.95,halfD);
   add(2.8,.38,.08,mats.roof,0,2.2,halfD-.04);
 
+  const inferredMaterials = [];
+  const appearances = [];
   for (let i=0;i<layout.rooms.length;i++) {
     const room=layout.rooms[i], h=2.65, y=h/2;
-    const wallMat=i%3===0?mats.wallAlt:mats.wall;
+    const appearance=inferLagosBuildingAppearance({
+      sourceId: `compound-${layout.seed}-${room.id}`,
+      tags: { building: 'residential' }, neighbourhood: 'lagos-compound', seed: layout.seed
+    });
+    appearances.push({ id: room.id, ...appearance });
+    const wallMat=new THREE.MeshLambertMaterial({ color: appearance.facade.paint });
+    const roofMat=new THREE.MeshLambertMaterial({ color: appearance.roofMaterial==='concrete' ? 0x77736b : appearance.roofMaterial==='tile' ? 0x824d3c : 0x4a4d4d });
+    inferredMaterials.push(wallMat,roofMat);
     add(room.width,h,room.depth,wallMat,room.x,y,room.z,room.rotation||0);
-    add(room.width+.18,.18,room.depth+.18,mats.roof,room.x,h+.08,room.z,room.rotation||0);
-    // Front-facing doors and paired windows make individual rental rooms legible.
+    add(room.width+.18,.18,room.depth+.18,roofMat,room.x,h+.08,room.z,room.rotation||0);
+    // Individual paint, roof, window and condition choices prevent cloned-looking rooms.
     const facing=room.rotation||0, side=facing===0?1:-1;
     add(.82,1.75,.07,mats.door,room.x,0.88,room.z+side*(room.depth/2+.045),facing);
-    for (const dx of [-room.width*.28,room.width*.28]) add(.62,.62,.07,mats.glass,room.x+dx,1.75,room.z+side*(room.depth/2+.05),facing);
+    const windowCount=appearance.facade.windowPattern==='wide'?1:2;
+    for (let w=0;w<windowCount;w++) {
+      const dx=windowCount===1?0:(w===0?-room.width*.28:room.width*.28);
+      add(.62,.62,.07,mats.glass,room.x+dx,1.75,room.z+side*(room.depth/2+.05),facing);
+    }
+    if (appearance.facade.airConditioning) add(.42,.28,.22,mats.metal,room.x+room.width*.34,1.55,room.z+side*(room.depth/2+.16));
+    if (appearance.facade.satelliteDish) add(.42,.42,.12,mats.metal,room.x-room.width*.3,2.95,room.z);
+    if (appearance.condition==='weathered' || appearance.condition==='neglected') {
+      add(.55,.035,.025,mats.stain,room.x-room.width*.24,.38,room.z+side*(room.depth/2+.07));
+    }
   }
   for (const building of layout.buildings) {
     if (building.kind==='bungalow-shell') {
@@ -151,6 +170,7 @@ export function createLagosCompoundVisual(layout, { x = -24, z = -68 } = {}) {
     }
   }
   root.userData.layout=layout;
-  root.userData.dispose=()=>{for(const geometry of geometries.values())geometry.dispose();for(const mat of Object.values(mats))mat.dispose();};
+  root.userData.buildingAppearances=appearances;
+  root.userData.dispose=()=>{for(const geometry of geometries.values())geometry.dispose();for(const mat of Object.values(mats))mat.dispose();for(const mat of inferredMaterials)mat.dispose();};
   return root;
 }
